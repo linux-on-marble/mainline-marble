@@ -1,0 +1,45 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+set -eu
+if [ "${1:-}" = --help ]; then
+	printf 'Usage: %s SOURCE OUTPUT REFERENCE_BOOT_IMAGE\n' "$0"
+	exit 0
+fi
+if [ "$#" -ne 3 ]; then
+	printf 'Usage: %s SOURCE OUTPUT REFERENCE_BOOT_IMAGE\n' "$0" >&2
+	exit 2
+fi
+src=$(realpath "$1")
+mkdir -p "$2"
+out=$(realpath "$2")
+reference=$(realpath "$3")
+python3 - "$reference" <<'PYTHON'
+from pathlib import Path
+import struct, sys
+header = Path(sys.argv[1]).open('rb').read(44)
+if len(header) != 44 or header[:8] != b'ANDROID!' or struct.unpack_from('<I', header, 40)[0] not in (3, 4):
+    raise SystemExit('reference must be an Android boot-header-v3/v4 image')
+PYTHON
+cross_compile=${CROSS_COMPILE:-aarch64-linux-gnu-}
+for tool in make gzip mkbootimg openssl bison flex swig python3 xxd "${cross_compile}gcc"; do command -v "$tool"; done
+case "$(openssl version)" in
+	"OpenSSL 4."*) HOSTCFLAGS="${HOSTCFLAGS:+$HOSTCFLAGS }-DOPENSSL_ENGINE_STUBS"; export HOSTCFLAGS ;;
+esac
+make -C "$src" O="$out" CROSS_COMPILE="$cross_compile" qcom_defconfig
+(cd "$src" && scripts/kconfig/merge_config.sh -m -O "$out" "$out/.config" board/qualcomm/qcom-phone.config board/qualcomm/xiaomi-marble.config)
+make -C "$src" O="$out" CROSS_COMPILE="$cross_compile" olddefconfig
+make -C "$src" O="$out" CROSS_COMPILE="$cross_compile" -j"${JOBS:-$(getconf _NPROCESSORS_ONLN)}"
+gzip -n -9 -c "$out/u-boot.bin" > "$out/u-boot.bin.gz"
+cat "$out/u-boot.bin.gz" "$out/dts/upstream/src/arm64/qcom/sm7475-xiaomi-marble.dtb" > "$out/u-boot.payload.gz"
+mkbootimg --header_version 4 --pagesize 4096 --kernel "$out/u-boot.payload.gz" --output "$out/boot-uboot.img"
+python3 - "$reference" "$out/boot-uboot.img" <<'PYTHON'
+from pathlib import Path
+import sys
+with Path(sys.argv[1]).open('rb') as source:
+    source.seek(16)
+    version = source.read(4)
+with Path(sys.argv[2]).open('r+b') as target:
+    target.seek(16)
+    target.write(version)
+PYTHON
+printf '%s\n' "$out/boot-uboot.img"

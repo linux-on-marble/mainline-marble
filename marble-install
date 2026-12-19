@@ -1,0 +1,262 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Install Nura on the UFS disk exported by Marble U-Boot."""
+import argparse
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import struct
+import subprocess
+import sys
+import time
+import uuid
+
+GIB = 1024 ** 3
+MIB = 1024 ** 2
+ESP = 'C12A7328-F81F-11D2-BA4B-00A0C93EC93B'
+LINUX = '0FC63DAF-8483-4772-8E79-3D69D8477DE4'
+FINGERPRINT = {'super', 'metadata', 'devinfo', 'vbmeta_system_a'}
+
+
+def run(*argv, output=False, **kwargs):
+    return subprocess.run(argv, check=True, text=True, stdout=subprocess.PIPE if output else None, **kwargs)
+
+
+def size(value):
+    match = re.fullmatch(r'([1-9][0-9]*)([MG])(?:i?B)?', value, re.IGNORECASE)
+    if not match:
+        raise argparse.ArgumentTypeError('use an integer MiB or GiB size, for example 64G')
+    return int(match[1]) * (GIB if match[2].upper() == 'G' else MIB)
+
+
+def mounted(node):
+    info = json.loads(run('lsblk', '--json', '--paths', '--output', 'NAME,MOUNTPOINTS', node, output=True).stdout)
+    def visit(item):
+        return any(item.get('mountpoints') or []) or any(visit(child) for child in item.get('children', []))
+    return any(visit(item) for item in info['blockdevices'])
+
+
+def filesystem(image, offset=None, length=None):
+    options = [] if offset is None else ['--offset', str(offset), '--size', str(length)]
+    data = run('blkid', '--probe', '--output', 'export', *options, str(image), output=True).stdout
+    return dict(line.split('=', 1) for line in data.splitlines() if '=' in line)
+
+
+def write_image(image, node):
+    run('dd', f'if={image}', f'of={node}', 'bs=4M', 'conv=fsync', 'status=progress')
+    run('cmp', '--bytes', str(image.stat().st_size), str(image), node)
+
+
+def grow(node):
+    kind = filesystem(node).get('TYPE')
+    if kind in ('ext2', 'ext3', 'ext4'):
+        result = subprocess.run(['e2fsck', '-f', '-p', node])
+        if result.returncode not in (0, 1):
+            raise RuntimeError(f'e2fsck failed on {node}: {result.returncode}')
+        run('resize2fs', node)
+    elif kind == 'f2fs':
+        run('resize.f2fs', node)
+    elif kind not in ('vfat', 'crypto_LUKS', 'btrfs', 'xfs'):
+        raise RuntimeError(f'unsupported filesystem on {node}: {kind}')
+    else:
+        print(f'{node}: preserved image filesystem size ({kind})')
+
+
+def plan_layout(original, table, mode, boot_size, rootfs_size, sector, max_entries, boot_kind):
+    parts = table['partitions']
+    by_name = {part['name']: part for part in parts}
+    boot_type = ESP if boot_kind == 'vfat' else LINUX
+    lines = original.splitlines()
+    if mode == 'reinstall':
+        if not {'linux_boot', 'linux_root'}.issubset(by_name):
+            raise ValueError('reinstall requires linux_boot and linux_root GPT partitions')
+        boot, root = by_name['linux_boot'], by_name['linux_root']
+        if boot.get('type', '').upper() != boot_type or root.get('type', '').upper() != LINUX:
+            raise ValueError('partition types do not match the supplied filesystem images')
+        return original, boot, root
+    if {'linux_boot', 'linux_root'}.intersection(by_name):
+        raise ValueError('Linux partitions exist; use reinstall')
+    userdata = by_name.get('userdata')
+    if not userdata or userdata != max(parts, key=lambda part: part['start'] + part['size']):
+        raise ValueError('userdata must be the final allocated GPT partition')
+    if boot_size % MIB or rootfs_size % MIB or boot_size < 256 * MIB or rootfs_size < 8 * GIB:
+        raise ValueError('use MiB-aligned sizes, boot >= 256 MiB and rootfs >= 8 GiB')
+    align = MIB // sector
+    first = ((userdata['start'] + align - 1) // align) * align
+    last = ((userdata['start'] + userdata['size']) // align) * align
+    boot_count = boot_size // sector
+    if mode == 'dual':
+        first = last - rootfs_size // sector - boot_count
+        if (first - userdata['start']) * sector < 32 * GIB:
+            raise ValueError('dual layout must retain at least 32 GiB for Android userdata')
+    else:
+        raise ValueError('unknown layout')
+    if (last - first - boot_count) * sector < 8 * GIB:
+        raise ValueError('less than 8 GiB would remain for the Linux root filesystem')
+    number = lambda part: int(re.search(r'[0-9]+$', part['node'])[0])
+    occupied = {number(part) for part in parts}
+    available = [value for value in range(1, max_entries + 1) if value not in occupied]
+    if len(available) < 2:
+        raise ValueError('not enough free GPT entries')
+    device = table['device']
+    node = lambda value: device + ('p' if device[-1].isdigit() else '') + str(value)
+    boot = dict(node=node(available[0]), start=first, size=boot_count)
+    root = dict(node=node(available[1]), start=first + boot_count, size=last - first - boot_count)
+    for index, line in enumerate(lines):
+        if line.startswith(userdata['node'] + ' :'):
+            lines[index] = re.sub(r'size=\s*[0-9]+', f"size= {first - userdata['start']}", line)
+            break
+    else:
+        raise ValueError('userdata is missing from the sfdisk dump')
+    for part, label, kind in ((boot, 'linux_boot', boot_type), (root, 'linux_root', LINUX)):
+        lines.append(f'{part["node"]} : start= {part["start"]}, size= {part["size"]}, type={kind}, uuid={uuid.uuid4()}, name="{label}"')
+    return '\n'.join(lines) + '\n', boot, root
+
+
+def validate_userdata_image(image, capacity, sector):
+    image = image.resolve(strict=True)
+    if not image.is_file() or image.stat().st_size > capacity or image.stat().st_size % sector:
+        raise ValueError('combined image is not a sector-aligned file that fits userdata')
+    table = json.loads(run('sfdisk', '--json', '--sector-size', str(sector), str(image), output=True).stdout)['partitiontable']
+    parts = table['partitions']
+    if table.get('sectorsize') != sector or table['label'] not in ('dos', 'gpt') or len(parts) != 2:
+        raise ValueError('use a Nura combined image with two partitions and 4096-byte sectors')
+    previous_end = 0
+    for index, part in enumerate(parts):
+        offset, length = part['start'] * sector, part['size'] * sector
+        if offset < max(sector, previous_end) or length <= 0 or offset + length > image.stat().st_size:
+            raise ValueError('invalid combined image partition boundaries')
+        info = filesystem(image, offset, length)
+        label = 'pmOS_boot' if index == 0 else 'pmOS_root'
+        allowed = ('ext2', 'ext3', 'ext4', 'vfat') if index == 0 else ('ext4', 'f2fs', 'btrfs', 'xfs', 'crypto_LUKS')
+        if info.get('TYPE') not in allowed or not info.get('UUID'):
+            raise ValueError(f'invalid {label} filesystem in combined image')
+        if info.get('TYPE') != 'crypto_LUKS' and info.get('LABEL') != label:
+            raise ValueError(f'combined image requires filesystem label {label}')
+        if int(info.get('BLOCK_SIZE', sector)) < sector:
+            raise ValueError('rebuild the image with 4096-byte filesystem blocks')
+        previous_end = offset + length
+    return image
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('device', type=Path, help='USB disk exported by U-Boot, for example /dev/sdb')
+    parser.add_argument('--boot', type=Path, help='raw boot filesystem image')
+    parser.add_argument('--rootfs', type=Path, help='raw root filesystem image')
+    parser.add_argument('--layout', choices=('dual', 'userdata', 'reinstall'), required=True,
+                        help='dual allocates Linux partitions; userdata writes a combined image; reinstall uses existing partitions')
+    parser.add_argument('--image', type=Path, help='combined Nura disk image for userdata')
+    parser.add_argument('--rootfs-size', type=size, default=64 * GIB)
+    parser.add_argument('--boot-size', type=size, default=GIB)
+    parser.add_argument('--backup-dir', type=Path, default=Path('backups'))
+    parser.add_argument('--apply', action='store_true', help='write the displayed targets; otherwise only validate')
+    parser.add_argument('--no-grow', action='store_true', help='do not grow the split root filesystem')
+    args = parser.parse_args()
+    userdata_mode = args.layout == 'userdata' or (args.layout == 'reinstall' and args.image is not None)
+    if userdata_mode:
+        if args.image is None or args.boot is not None or args.rootfs is not None:
+            parser.error('userdata installation requires --image without --boot or --rootfs')
+    elif args.image is not None or args.boot is None or args.rootfs is None:
+        parser.error('split installation requires --boot and --rootfs without --image')
+    device = args.device.resolve(strict=True)
+    if not stat.S_ISBLK(device.stat().st_mode):
+        parser.error('device must be a block device')
+    if not (Path('/sys/class/block') / device.name).joinpath('partition').exists():
+        sysfs = (Path('/sys/class/block') / device.name).resolve()
+    else:
+        parser.error('pass the whole UFS disk, not a partition')
+    if not any(part.startswith('usb') for part in sysfs.parts):
+        parser.error('device is not attached through USB')
+    with device.open('rb') as stream:
+        sector = struct.unpack('I', fcntl.ioctl(stream, 0x1268, bytes(4)))[0]
+    if sector != 4096:
+        parser.error('Marble UFS LUN 0 must expose 4096-byte logical sectors')
+    table = json.loads(run('sfdisk', '--json', str(device), output=True).stdout)['partitiontable']
+    parts = table['partitions']
+    names = [part.get('name') for part in parts]
+    if table['label'] != 'gpt' or not FINGERPRINT.issubset(names) or len(names) != len(set(names)):
+        parser.error('GPT does not match the expected UFS LUN 0 layout')
+    original = run('sfdisk', '--dump', str(device), output=True).stdout
+    with device.open('rb') as stream:
+        stream.seek(sector)
+        header = stream.read(92)
+    if header[:8] != b'EFI PART':
+        parser.error('invalid primary GPT header')
+    max_entries = struct.unpack_from('<I', header, 80)[0]
+    if not 1 <= max_entries <= 4096:
+        parser.error('unsupported GPT entry count')
+    try:
+        if userdata_mode:
+            userdata = next((part for part in parts if part.get('name') == 'userdata'), None)
+            if userdata is None:
+                raise ValueError('userdata GPT partition is missing')
+            image = validate_userdata_image(args.image, userdata['size'] * sector, sector)
+            targets = [(image, userdata)]
+            layout = original
+        else:
+            layout, boot, root = plan_layout(original, table, args.layout, args.boot_size,
+                                            args.rootfs_size, sector, max_entries,
+                                            filesystem(args.boot).get('TYPE'))
+            targets = [(args.boot, boot), (args.rootfs, root)]
+    except ValueError as error:
+        parser.error(str(error))
+    for index, (image, part) in enumerate(targets if not userdata_mode else []):
+        boot_image = index == 0
+        image = image.resolve(strict=True)
+        info = filesystem(image)
+        allowed = ('ext2', 'ext3', 'ext4', 'vfat') if boot_image else ('ext4', 'f2fs', 'btrfs', 'xfs', 'crypto_LUKS')
+        if not image.is_file() or image.stat().st_size > part['size'] * sector or info.get('TYPE') not in allowed:
+            parser.error(f'{image}: wrong image type or image exceeds target partition')
+        if image.stat().st_size % sector:
+            parser.error(f'{image}: image size must be a multiple of {sector}')
+        if int(info.get('BLOCK_SIZE', sector)) < sector:
+            parser.error(f'{image}: rebuild with 4096-byte filesystem blocks')
+    mount_targets = [str(device)] if layout != original else [part['node'] for _, part in targets]
+    for node in mount_targets:
+        if mounted(node):
+            parser.error(f'{node}: a target filesystem is mounted')
+    if layout != original:
+        print(layout)
+    for image, part in targets:
+        print(f'{image} -> {part["node"]}')
+    if layout != original:
+        run('sfdisk', '--no-act', str(device), input=layout)
+    if not args.apply:
+        return
+    if os.geteuid() != 0:
+        parser.error('--apply requires root')
+    for node in mount_targets:
+        if mounted(node):
+            parser.error(f'{node}: a target filesystem was mounted while preparing the operation')
+    if run('sfdisk', '--dump', str(device), output=True).stdout != original:
+        parser.error('GPT changed while preparing the operation')
+    if layout != original:
+        args.backup_dir.mkdir(parents=True, exist_ok=True)
+        backup = args.backup_dir / f'marble-{table["id"]}-{time.time_ns()}.sfdisk'
+        with backup.open('x') as stream:
+            stream.write(original)
+            stream.flush()
+            os.fsync(stream.fileno())
+        print(f'GPT backup: {backup}')
+        run('sfdisk', '--lock=yes', str(device), input=layout)
+        run('udevadm', 'settle')
+    for image, part in targets:
+        if mounted(part['node']):
+            raise RuntimeError(f'{part["node"]} was mounted; refusing to write')
+        write_image(image, part['node'])
+        if not userdata_mode and not args.no_grow:
+            grow(part['node'])
+    if args.layout == 'dual':
+        print('Android userdata was resized; wipe it from Android recovery before booting Android.')
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, RuntimeError, subprocess.CalledProcessError) as error:
+        print(f'marble-install: {error}', file=sys.stderr)
+        sys.exit(1)

@@ -1,0 +1,1445 @@
+{
+  "repository": "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git",
+  "revision": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5",
+  "patches": [
+    {
+      "patch": "0001-dt-bindings-sound-aw88395-describe-aw88263s.patch",
+      "origin": "local",
+      "commits": [],
+      "component": "speaker amplifiers",
+      "description": "AW88263S power supplies and reset binding.",
+      "author": "Halhadus <eneshakans45@proton.me>"
+    },
+    {
+      "patch": "0002-dt-bindings-mfd-qcom-pm8008-allow-regulator-only-use.patch",
+      "origin": "local",
+      "commits": [],
+      "component": "camera regulators",
+      "description": "PM8008 regulator-only operation binding.",
+      "author": "Halhadus <eneshakans45@proton.me>"
+    },
+    {
+      "patch": "0003-dt-bindings-display-msm-sm8450-allow-primary-memory-path.patch",
+      "origin": "local",
+      "commits": [],
+      "component": "display interconnect",
+      "description": "SM8450 display primary-memory interconnect binding.",
+      "author": "Halhadus <eneshakans45@proton.me>"
+    },
+    {
+      "patch": "0004-dt-bindings-phy-qcom-snps-eusb2-describe-sm8475.patch",
+      "origin": "local",
+      "commits": [],
+      "component": "USB PHY",
+      "description": "SM8475 eUSB2 PHY binding.",
+      "author": "Halhadus <eneshakans45@proton.me>"
+    },
+    {
+      "patch": "0005-fromlist-dt-bindings-pinctrl-qcom-sm8450-tlmm-add-compatible-for-sm8475.patch",
+      "origin": "external",
+      "commits": [
+        "8be0118129a1f0e43666a81f9a9008ba6c9e66a7",
+        "501f5dda72d513c1b395ef14eccecdbd28bc6579"
+      ],
+      "sources": [
+        "https://github.com/sm8450-mainline/linux"
+      ],
+      "component": "pin controller",
+      "description": "SM8475 pin controller compatible.",
+      "author": "Danila Tikhonov <danila@jiaxyga.com>"
+    },
+    {
+      "patch": "0006-pinctrl-qcom-reuse-sm8450-data-for-sm8475.patch",
+      "origin": "local",
+      "commits": [
+        "78a53466dd74711e5dbed98235ee506e837245ff"
+      ],
+      "author": "Halhadus <eneshakans45@proton.me>",
+      "component": "pin controller",
+      "description": "SM8475 compatible matched by the existing SM8450 TLMM driver.",
+      "sources": [
+        "https://lore-kernel.gnuweeb.org/linux-devicetree/CAMRc=McCz40maTP_MqWEdXS8OMJCM1vJrGSpa9mB5htJhcqQqw@mail.gmail.com/T/"
+      ]
+    },
+    {
+      "patch": "0007-cpufreq-add-sm8475-to-cpufreq-dt-platdev-blocklist.patch",
+      "origin": "external",
+      "commits": [
+        "aecaaaa98d446297d950328196ea38f7c24be75b",
+        "82f8fed559dcfddac6945cc9b36c0a1eb9d23bca"
+      ],
+      "sources": [
+        "https://github.com/sm8450-mainline/linux"
+      ],
+      "component": "CPU frequency",
+      "description": "SM8475 hardware CPU-frequency selection.",
+      "author": "Danila Tikhonov <danila@jiaxyga.com>"
+    },
+    {
+      "patch": "0008-ufs-host-ufs-qcom-add-850mhz-clk-freq-support-for-unipro-core.patch",
+      "origin": "external",
+      "commits": [
+        "1a75d0490aa7d9db5632c15c73b749ab153e9336",
+        "2112ed5460ba678e321674e7c9d63d9d89f16da3",
+        "87a5e3e454a671bf365242bf1ae681f6797eb83f"
+      ],
+      "sources": [
+        "https://github.com/sm8450-mainline/linux"
+      ],
+      "component": "UFS controller",
+      "description": "850 MHz UFS UniPro core clock.",
+      "author": "Danila Tikhonov <danila@jiaxyga.com>"
+    },
+    {
+      "patch": "0008a-scsi-ufs-qcom-manage-only-lane-clocks.patch",
+      "origin": "external",
+      "commits": [
+        "cf7e4df5e479ab58820d57cbb949a6122cbf66ef",
+        "f07317a8d57f382ec505597816271dd72ffa20c7"
+      ],
+      "author": "Nitin Rawat <nitin.rawat@oss.qualcomm.com>",
+      "component": "UFS power",
+      "description": "Manage lane-symbol clocks independently of the UFS core clocks.",
+      "sources": [
+        "https://lore.kernel.org/r/20260909053944.2827968-1-nitin.rawat@oss.qualcomm.com"
+      ]
+    },
+    {
+      "patch": "0009-arm64-dts-qcom-sm8450-add-clock-names-to-mdss.patch",
+      "origin": "external",
+      "commits": [
+        "4531c9b51fafeac52b8fd24353e5ec9df4683876",
+        "2ef459d9cb227dd9104d2c3339783be87e245b2c",
+        "355fe7c14a9bb360cea7be63a979d8d03a5a46cd"
+      ],
+      "sources": [
+        "https://github.com/sm8450-mainline/linux"
+      ],
+      "component": "display clocks",
+      "description": "SM8450 display clock names.",
+      "author": "Jens Reidel <adrian@travitia.xyz>"
+    },
+    {
+      "patch": "0009a-arm64-dts-qcom-align-the-mdss-clock-names.patch",
+      "origin": "local",
+      "commits": [
+        "4531c9b51fafeac52b8fd24353e5ec9df4683876"
+      ],
+      "author": "Jens Reidel <adrian@travitia.xyz>",
+      "component": "display formatting",
+      "description": "Align the continuation strings in the MDSS clock-names property with the device-tree indentation rules.",
+      "depends_on": [
+        "0009-arm64-dts-qcom-sm8450-add-clock-names-to-mdss.patch"
+      ],
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ]
+    },
+    {
+      "patch": "0010-arm64-dts-qcom-sm8450-add-low-svs-l2-rpmhpd-opp-level.patch",
+      "origin": "external",
+      "commits": [
+        "31214de4f4e987e9efebab9cb0c8756c9cf9f387",
+        "175b272c3e93cdec2ff0b1c1b72aaa1c97aa602b",
+        "bc5cb23429a38af92aaf5f73c4275a1920141da2"
+      ],
+      "sources": [
+        "https://github.com/sm8450-mainline/linux"
+      ],
+      "component": "GPU power domains",
+      "description": "LOW_SVS_L2 GPU power-domain level.",
+      "author": "Jens Reidel <adrian@travitia.xyz>"
+    },
+    {
+      "patch": "0011-arm64-dts-qcom-add-sm8475-device-tree.patch",
+      "origin": "external",
+      "commits": [
+        "d01ee42880b7161bb2a2c6305e50cfc356a54480",
+        "6329d5f15012909b5d391546f52781d10fb2a51e"
+      ],
+      "sources": [
+        "https://github.com/sm8450-mainline/linux"
+      ],
+      "component": "SoC description",
+      "description": "SM8475 SoC description.",
+      "author": "Danila Tikhonov <danila@jiaxyga.com>"
+    },
+    {
+      "patch": "0012-soc-qcom-pd-mapper-add-sm8475-compatible.patch",
+      "origin": "external",
+      "commits": [
+        "8b94a1f16bd4fcf77d9ce70e94b74898415455d9",
+        "47cf190fed672dc242289bedd1179a6e926f590c",
+        "9a7b4ce02b3fbcc9c17a3558437fe758c8d6f67d"
+      ],
+      "sources": [
+        "https://github.com/sm8450-mainline/linux"
+      ],
+      "component": "DSP service discovery",
+      "description": "SM8475 DSP service discovery.",
+      "author": "Danila Tikhonov <danila@jiaxyga.com>"
+    },
+    {
+      "patch": "0013-input-misc-add-qualcomm-spmi-pmic-haptics-driver.patch",
+      "origin": "external",
+      "commits": [
+        "3e57a14a9283068724facba646f79dd66d3f0133"
+      ],
+      "sources": [
+        "https://lore.kernel.org/r/20260806-qcom-spmi-haptics-v6-2-19fcecd5204f@oss.qualcomm.com"
+      ],
+      "component": "haptics",
+      "description": "Qualcomm SPMI haptics driver.",
+      "author": "Fenglin Wu <fenglin.wu@oss.qualcomm.com>"
+    },
+    {
+      "patch": "0014-media-iris-declare-optional-context-bank-devices.patch",
+      "origin": "local",
+      "commits": [],
+      "component": "video codec",
+      "description": "Optional Iris context-bank devices.",
+      "author": "Halhadus <eneshakans45@proton.me>"
+    },
+    {
+      "patch": "0015-media-iris-route-buffers-to-the-matching-context-bank-device.patch",
+      "origin": "external",
+      "commits": [
+        "276ec6b2e80a2d9a8103716a31b4072ad6255966"
+      ],
+      "sources": [
+        "https://github.com/denialwm/linux-perpetua"
+      ],
+      "component": "video codec",
+      "description": "Iris buffer mappings in the appropriate context bank.",
+      "author": "Vikash Garodia <vikash.garodia@oss.qualcomm.com>"
+    },
+    {
+      "patch": "0016-media-qcom-camss-add-shared-c-phy-plumbing-for-sm8475.patch",
+      "origin": "local",
+      "commits": [
+        "c5804a9a611abfa39063b78d2014fd14db70c262"
+      ],
+      "sources": [
+        "https://github.com/denialwm/linux-perpetua"
+      ],
+      "component": "camera C-PHY",
+      "description": "C-PHY endpoint and receiver support for SM8475 CAMSS.",
+      "author": "Doctor Logix <doctor.logix@gmail.com>",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ]
+    },
+    {
+      "patch": "0017-asoc-qcom-drive-the-aw88263s-speakers-over-tdm.patch",
+      "origin": "local",
+      "commits": [
+        "891e7438cfc9a515fe60e28161a5f8899d574a70"
+      ],
+      "sources": [
+        "https://github.com/denialwm/linux-perpetua"
+      ],
+      "component": "speaker audio",
+      "description": "AudioReach TDM transport for the AW88263S speaker amplifiers.",
+      "author": "Travis Geisinger <travis@geisinger.dev>",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ]
+    },
+    {
+      "patch": "0018-dt-bindings-display-panel-add-xiaomi-poco-f5-marble-m16t-panel.patch",
+      "origin": "local",
+      "commits": [
+        "49d8dd14267d0eb0049fdf62e69456a0be0dd059"
+      ],
+      "component": "display panel",
+      "description": "Xiaomi M16T display-panel binding.",
+      "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>"
+    },
+    {
+      "patch": "0019-dt-bindings-media-i2c-add-omnivision-ov64b40-image-sensor.patch",
+      "origin": "local",
+      "commits": [
+        "49238f7b9add012d19491501a0c71c4a2c6c5ba7"
+      ],
+      "component": "main camera",
+      "description": "OV64B40 camera-sensor binding.",
+      "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>"
+    },
+    {
+      "patch": "0020-dt-bindings-media-qcom-add-sm8475-camss.patch",
+      "origin": "local",
+      "commits": [
+        "287d6e46c60cf3b792837fc4bec551e338496cc7"
+      ],
+      "component": "camera controller",
+      "description": "SM8475 CAMSS binding.",
+      "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>"
+    },
+    {
+      "patch": "0020a-net-ipa-add-family-platform-data.patch",
+      "origin": "external",
+      "commits": [
+        "e89fd812dff1742a623a2659c0ad7cc1191dae79"
+      ],
+      "author": "ZXlieC <xlie7669@gmail.com>",
+      "component": "IPA source-series prerequisite",
+      "description": "Platform data declarations required by the unmodified IPA 5.1 source patch.",
+      "sources": [
+        "https://github.com/Xlie-Electronic-Customs/linux/commit/e89fd812dff1742a623a2659c0ad7cc1191dae79"
+      ]
+    },
+    {
+      "patch": "0021-dt-bindings-net-qcom-ipa-add-sm8450-compatible.patch",
+      "origin": "local",
+      "commits": [
+        "509ba16f40b74450a8d891e844d40b82cfc31883"
+      ],
+      "component": "modem data",
+      "description": "SM8450 IPA binding.",
+      "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>"
+    },
+    {
+      "patch": "0022-mfd-qcom-pm8008-make-interrupt-optional-for-camera-ldo-supply.patch",
+      "origin": "local",
+      "commits": [
+        "15f9a29d6e417a50af84df66715113ed482a9d53",
+        "c693d08cf3fdd975eff143193f016ee7c8465eed"
+      ],
+      "component": "camera regulators",
+      "description": "Camera regulator operation without a PM8008 interrupt.",
+      "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>"
+    },
+    {
+      "patch": "0023-clk-qcom-camcc-sm8450-add-retain-ff-enable-to-gdscs-and-use-shared-rcg-ops.patch",
+      "origin": "local",
+      "commits": [
+        "3890dc8c42258d70d2f89e248bcfef4ab3eb41c0"
+      ],
+      "component": "camera clocks",
+      "description": "SM8450 camera-clock GDSC retention.",
+      "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>"
+    },
+    {
+      "patch": "0024-dt-bindings-interconnect-qcom-osm-l3-add-sm8450-compatible.patch",
+      "origin": "local",
+      "commits": [
+        "9e4d9fce2247d4c1ac6481332ab158127266419b",
+        "25e76edca3240695692ca960577d49f08054f870"
+      ],
+      "component": "CPU interconnect",
+      "description": "SM8450 OSM L3 interconnect binding.",
+      "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>"
+    },
+    {
+      "patch": "0025-iommu-arm-smmu-qcom-support-secure-non-pixel-context-bank-allocation.patch",
+      "origin": "local",
+      "commits": [
+        "accf6113b0bf547cad2c5f6bddb2c3805378882d"
+      ],
+      "component": "video codec SMMU",
+      "description": "Secure non-pixel SMMU context-bank allocation.",
+      "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>"
+    },
+    {
+      "patch": "0026-dt-bindings-arm-qcom-describe-xiaomi-marble.patch",
+      "origin": "local",
+      "commits": [
+        "59196c660fa1c6cbd41d3e2df46809128f39a287"
+      ],
+      "component": "board identity",
+      "description": "Xiaomi Marble board identity.",
+      "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ]
+    },
+    {
+      "patch": "0027-dt-bindings-input-qcom-spmi-haptics-describe-pm8350b.patch",
+      "origin": "local",
+      "commits": [
+        "3a1f0dcb7dfa07e7da10cb9a0dcc9995e6e1a708"
+      ],
+      "component": "haptics",
+      "description": "PM8350B HAP520 binding.",
+      "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ]
+    },
+    {
+      "patch": "0028-dt-bindings-soc-qcom-pmic-glink-describe-sm8475.patch",
+      "origin": "local",
+      "commits": [
+        "d281aff0426e22fcb1d27aeea47f37d9dc76fd77"
+      ],
+      "component": "battery/USB firmware transport",
+      "description": "SM8475 PMIC GLINK binding.",
+      "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ]
+    },
+    {
+      "patch": "0029-dt-bindings-sound-qcom-describe-board-tdm-rate-and-output-switch.patch",
+      "origin": "local",
+      "commits": [
+        "fe19029d2e1493dc78c0b1aeabb6bb35b433203e",
+        "c92c513433fa8896af7312bf714bb578243e7977",
+        "8ce2056989071f56ae21608929227aa4d281d9b7"
+      ],
+      "component": "speaker/earpiece audio",
+      "description": "TDM resource and bit clocks, fixed sample rate and speaker/earpiece output switch.",
+      "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ]
+    },
+    {
+      "patch": "0030-drm-panel-add-the-xiaomi-m16t-panel.patch",
+      "origin": "local",
+      "commits": [
+        "0b4d25689615db071bd114e5478e0b79f728ff7e",
+        "0a462f6a9edf85b83455697dc4ed8eff852f7639"
+      ],
+      "component": "display panel",
+      "description": "Xiaomi M16T display-panel driver.",
+      "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ]
+    },
+    {
+      "patch": "0031-drm-msm-size-video-mode-dsc-links-from-the-dsi-format.patch",
+      "origin": "local",
+      "commits": [
+        "34538345ebbc15841965cbc6776100f349d1f0a5"
+      ],
+      "component": "display DSC",
+      "description": "DSI video-mode DSC link sizing.",
+      "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ]
+    },
+    {
+      "patch": "0032-media-i2c-add-the-ov64b40-sensor.patch",
+      "origin": "local",
+      "commits": [
+        "4d94d1139bc43d456b0e518ad1a47fdfd025a77d"
+      ],
+      "component": "main camera",
+      "description": "OV64B40 camera-sensor driver.",
+      "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ]
+    },
+    {
+      "patch": "0033-media-qcom-camss-support-sm8475-csi-pipelines.patch",
+      "origin": "local",
+      "commits": [
+        "c168008d59ef4cbfa479f61bb7e461b7e71e8c07"
+      ],
+      "component": "camera controller",
+      "description": "SM8475 CSI pipelines.",
+      "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ]
+    },
+    {
+      "patch": "0034-dt-bindings-media-describe-sm8450-vpu2.patch",
+      "origin": "local",
+      "commits": [],
+      "component": "video codec",
+      "description": "SM8450 VPU2 binding.",
+      "author": "Halhadus <eneshakans45@proton.me>"
+    },
+    {
+      "origin": "external",
+      "commits": [
+        "b26356b299993c8e747f186b84b17443ae9ca964"
+      ],
+      "sources": [
+        "https://github.com/Xlie-Electronic-Customs/linux"
+      ],
+      "description": "media: iris: Add platform data for SM8450",
+      "component": "video codec",
+      "patch": "0035-media-iris-add-platform-data-for-sm8450.patch",
+      "author": "Nazar Kompanets <xlie7669@gmail.com>"
+    },
+    {
+      "patch": "0036-media-iris-support-the-sm8450-hfi-and-buffer-interfaces.patch",
+      "origin": "local",
+      "commits": [
+        "6cde6a02c8548eb0ea6e81497b351a55bea173f0",
+        "3726464027a26df26ecd620dce925f35f3c810d7"
+      ],
+      "sources": [
+        "https://github.com/Xlie-Electronic-Customs/linux"
+      ],
+      "component": "video codec",
+      "description": "Provide secure ARP buffers, SM8450 firmware interfaces and codec-specific encoder controls.",
+      "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ]
+    },
+    {
+      "origin": "external",
+      "commits": [
+        "b0fdf41f0835e6068961bfa9f5970186034d5304",
+        "4a003b526a7f1d364366fa0cfb1d2d76144b8b1c"
+      ],
+      "sources": [
+        "https://github.com/Xlie-Electronic-Customs/linux"
+      ],
+      "description": "net: ipa: add initial IPA v5.1 support",
+      "component": "modem data",
+      "patch": "0037-net-ipa-add-initial-ipa-v5-1-support.patch",
+      "author": "ZXlieC <xlie7669@gmail.com>",
+      "depends_on": [
+        "0020a-net-ipa-add-family-platform-data.patch"
+      ]
+    },
+    {
+      "origin": "external",
+      "commits": [
+        "67c5c7d08caf96e831c0f00f9f13017e5c0f2a5d",
+        "09182e4ae7a29ecd59b04e817130fd7ca0f148ef"
+      ],
+      "sources": [
+        "https://github.com/Xlie-Electronic-Customs/linux"
+      ],
+      "description": "net: ipa: set ipa v5.1 resource src values",
+      "component": "modem data",
+      "patch": "0038-net-ipa-set-ipa-v5-1-resource-src-values.patch",
+      "author": "ZXlieC <xlie7669@gmail.com>"
+    },
+    {
+      "origin": "external",
+      "commits": [
+        "c57ff21f690379228c9d3c7cfd5e16641a288fd2",
+        "ad944c1c9a5d59faa055b184a0ac7f4fbeabe837"
+      ],
+      "sources": [
+        "https://github.com/Xlie-Electronic-Customs/linux"
+      ],
+      "description": "net: ipa: ipa_data-v5.1: add IPA_MEM_STATS_TETHERING and remove IPA_MEM_AP_V6_FILTER",
+      "component": "modem data",
+      "patch": "0039-net-ipa-ipa-data-v5-1-add-ipa-mem-stats-tethering-and.patch",
+      "author": "ZXlieC <xlie7669@gmail.com>"
+    },
+    {
+      "origin": "external",
+      "commits": [
+        "53d9749fad7b7878c7fa1a093b0a1e5bb1b75931",
+        "2ec52095d8dc712f124d110358d505b188906f89"
+      ],
+      "sources": [
+        "https://github.com/Xlie-Electronic-Customs/linux"
+      ],
+      "description": "net: ipa: set `IPA_RSRC_GROUP_DST_UL` for `IPA_ENDPOINT_AP_MODEM_RX`",
+      "component": "modem data",
+      "patch": "0040-net-ipa-set-ipa-rsrc-group-dst-ul-for.patch",
+      "author": "ZXlieC <xlie7669@gmail.com>"
+    },
+    {
+      "origin": "external",
+      "commits": [
+        "067cd09b24fc4e261ffab907ecad2474bc4e2fe9",
+        "0ff655bacefa2d5438b533eadd45caf06464e0a1"
+      ],
+      "sources": [
+        "https://github.com/Xlie-Electronic-Customs/linux"
+      ],
+      "description": "net: ipa: set correct IMEM address in IPA v5.1",
+      "component": "modem data",
+      "patch": "0041-net-ipa-set-correct-imem-address-in-ipa-v5-1.patch",
+      "author": "ZXlieC <xlie7669@gmail.com>"
+    },
+    {
+      "origin": "external",
+      "commits": [
+        "2b59c3e0171c63a0947ab2a2985b3c4b5612803e",
+        "140c64db6259cf99d29194fcf434a85bd763e953"
+      ],
+      "sources": [
+        "https://github.com/Xlie-Electronic-Customs/linux"
+      ],
+      "description": "net: ipa: remove unused DST groups for IPA v5.1",
+      "component": "modem data",
+      "patch": "0042-net-ipa-remove-unused-dst-groups-for-ipa-v5-1.patch",
+      "author": "ZXlieC <xlie7669@gmail.com>"
+    },
+    {
+      "origin": "external",
+      "commits": [
+        "5bdbb0d4b00dc83a8f6e170a29f9133d4d7d6b6b",
+        "2dff0866964783d5298ad897049594ef30df8783"
+      ],
+      "sources": [
+        "https://github.com/Xlie-Electronic-Customs/linux"
+      ],
+      "description": "net: ipa: v5.1 set correct average bandwidth",
+      "component": "modem data",
+      "patch": "0043-net-ipa-v5-1-set-correct-average-bandwidth.patch",
+      "author": "ZXlieC <xlie7669@gmail.com>"
+    },
+    {
+      "origin": "external",
+      "commits": [
+        "55275bfd892759723d0114d696159968a8c02b97",
+        "b7b73c1e114aa493e6b3d295e6033d5137856c94"
+      ],
+      "sources": [
+        "https://github.com/Xlie-Electronic-Customs/linux"
+      ],
+      "description": "net: ipa: add `DMA` and `QDSS` source group",
+      "component": "modem data",
+      "patch": "0044-net-ipa-add-dma-and-qdss-source-group.patch",
+      "author": "Nazar Kompanets <xlie7669@gmail.com>"
+    },
+    {
+      "origin": "external",
+      "commits": [
+        "cf7833ac1dd175148d9424692b1d19325cdd1734",
+        "942d3ed635629453b59c6defbaabbaa3278609af"
+      ],
+      "sources": [
+        "https://github.com/Xlie-Electronic-Customs/linux"
+      ],
+      "description": "net: ipa: add `IPA_MEM_MODEM_STATS_DROP` in v5.1",
+      "component": "modem data",
+      "patch": "0045-net-ipa-add-ipa-mem-modem-stats-drop-in-v5-1.patch",
+      "author": "Nazar Kompanets <xlie7669@gmail.com>"
+    },
+    {
+      "patch": "0045a-net-ipa-set-correct-drop-statistics-region.patch",
+      "origin": "external",
+      "commits": [
+        "9def9f2308ea3d57b2b5d66c89b751f2cd3ae7f9"
+      ],
+      "sources": [
+        "https://github.com/Xlie-Electronic-Customs/linux/commit/9def9f2308ea3d57b2b5d66c89b751f2cd3ae7f9"
+      ],
+      "component": "IPA modem statistics",
+      "description": "IPA 5.1 modem drop-statistics memory region.",
+      "author": "Nazar Kompanets <xlie7669@gmail.com>"
+    },
+    {
+      "patch": "0046-net-ipa-match-ipa-5-1-to-the-stable-driver-interfaces.patch",
+      "origin": "local",
+      "commits": [
+        "6c096be33aa9f823430e7658f51ed2a8917e107e"
+      ],
+      "sources": [
+        "https://github.com/Xlie-Electronic-Customs/linux"
+      ],
+      "component": "modem data",
+      "description": "Use the IPA memory, endpoint and clock interfaces supplied by this kernel.",
+      "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ]
+    },
+    {
+      "patch": "0047-power-supply-qcom-battmgr-handle-the-sm8475-property-layout.patch",
+      "origin": "local",
+      "commits": [
+        "ea08f418fdf40783062ae4b2ad492ec5c71435aa"
+      ],
+      "component": "battery telemetry",
+      "description": "SM8475 battery property layout and units; Xiaomi status events refresh supplies without acknowledging property requests.",
+      "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ]
+    },
+    {
+      "patch": "0048-input-qcom-spmi-haptics-match-the-pm8350b-hap520.patch",
+      "origin": "local",
+      "commits": [
+        "b8a4eb7e544109a471cca2618addea63912e4f79",
+        "ffeb3fb227f1f69118015bfdd889bd4c32bb17f1"
+      ],
+      "component": "haptics",
+      "description": "PM8350B HAP520 fixed FIFO, threshold, flush and sample-write behavior.",
+      "sources": [
+        "https://github.com/Xlie-Electronic-Customs/linux/commit/ffeb3fb227f1f69118015bfdd889bd4c32bb17f1"
+      ],
+      "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ]
+    },
+    {
+      "patch": "0049-asoc-aw88261-support-aw88263s-and-its-interface-profile.patch",
+      "origin": "local",
+      "commits": [
+        "917e6ab0c406a3a28cab1ecd5af36c6aa4d479d9",
+        "ba6dcd3399fd1a82e1e747c5e6a0e63df90bf892",
+        "b2ac70954204ce33b6e27b1e1dfb83b0c73b58eb"
+      ],
+      "component": "speaker amplifiers",
+      "description": "AW88263S audio profile and reset handling.",
+      "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ]
+    },
+    {
+      "patch": "0050-asoc-qcom-expose-earpiece-routing-and-the-board-tdm-rate.patch",
+      "origin": "local",
+      "commits": [
+        "168aff1d5266e829a4db981f8d4dd36fc4969c2b",
+        "b937c0a752584e7afe77db55e6e9bb0d4d815ba6",
+        "bc5fa351992ce848a1c2a9a4c95b5af97a26d8b4"
+      ],
+      "component": "speaker/earpiece audio",
+      "description": "Earpiece routing and 96 kHz TDM transport.",
+      "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ]
+    },
+    {
+      "patch": "0051-arm64-dts-qcom-add-sm8475-platform-resources.patch",
+      "origin": "local",
+      "commits": [
+        "6b71644149d19492a66efa3f2637096814b0707a",
+        "fb9d9bad8994cc2b48ebec4e56b0873846023127",
+        "484131af2ab8ca416df0fba50e936bfa2e1a9294"
+      ],
+      "component": "SoC resources",
+      "description": "SM8475 platform resources.",
+      "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ]
+    },
+    {
+      "patch": "0052-arm64-dts-qcom-sm8475-describe-camss-resources.patch",
+      "origin": "local",
+      "commits": [
+        "23661c78a8b718ebcc3a31f860107019a42f90ed"
+      ],
+      "component": "camera resources",
+      "description": "SM8475 CAMSS resources.",
+      "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ]
+    },
+    {
+      "patch": "0053-arm64-dts-qcom-add-xiaomi-poco-f5-and-redmi-note-12-turbo.patch",
+      "origin": "local",
+      "commits": [
+        "ee792b6ab3bfdfa32c45212b9d254e5b9207cb9e",
+        "23661c78a8b718ebcc3a31f860107019a42f90ed",
+        "25f103afb7d8906df1049a9d6764b72155600cdc",
+        "c0b246cd8066713be306de4ac6fcb7dff5b14a52",
+        "cd18cac40db586720cf4ae0039e4ce64ecf01369",
+        "abb17c355e17de793c894a55668dca2b4a04a7d9",
+        "d07c9d694e7deaffcab5dba3b8f33c048731d29a",
+        "fcef4d25eb9c3fb2e3bc2db01b22160e3feab90f",
+        "92cd18318fa1c3d85f245838b0f18350dd2f73a6",
+        "7b20d6133012f809456ea92cd3ee8e256c23b999",
+        "098f64a7a23d3dcff2f7d648357923d9f59b6d25",
+        "52cb128fddcb5569958660645c14c195f143ca1a",
+        "3e3ecf45bd7269a633bf9bb0624a1d27648c119f",
+        "8e11e866c0f9668fc9e751d3f9e62cafc6201302",
+        "f1b7e514511483692d9945e5c4e75c9bb5c139d8",
+        "dd83bdcb3a31319927e906c009ab61d4dedd6a5d"
+      ],
+      "component": "board peripherals",
+      "sources": [
+        "https://github.com/LineageOS/android_kernel_xiaomi_sm8450-devicetrees/tree/c9b7710c736ecc5f6bc444f73c4b3885e0c4a9a3",
+        "https://github.com/cupid-development/android_kernel_xiaomi_sm8450-devicetrees-6.6/tree/dc045939f38feedacd4692a4bad1d8f4bbe4f9e4",
+        "https://github.com/sm8450-mainline/fdt/blob/3e347601d9e91dd2f1f48e51499823225f7bc0bc/marble.dts",
+        "https://github.com/dianqk/nixos-android-devices/blob/17f4a785e2737d4635d2bf55369e519a635bde49/pkgs/linux-kernel/sm7475/marble/patches/local/0079-arm64-dts-qcom-sm8475-xiaomi-marble-enable-the-PMK83.patch",
+        "https://github.com/GhfunNiHe/linux-marble"
+      ],
+      "description": "Marble peripherals, memory, CPU capacity, wireless power and PCIe, USB-C roles, RTC, flash, camera power sequencing and ADC7 temperature inputs.",
+      "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>",
+      "contributors": [
+        "dianqk <dianqk@dianqk.net>",
+        "GhfunNiHe <131235947+GhfunNiHe@users.noreply.github.com>",
+        "hovapia30 <hovapia30@users.noreply.github.com>"
+      ],
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ]
+    },
+    {
+      "patch": "0056-arm64-dts-qcom-fix-sm8450-qup1-interconnect-routing.patch",
+      "origin": "local",
+      "commits": [
+        "f1b7e514511483692d9945e5c4e75c9bb5c139d8",
+        "dd83bdcb3a31319927e906c009ab61d4dedd6a5d"
+      ],
+      "sources": [
+        "https://github.com/GhfunNiHe/linux-marble"
+      ],
+      "component": "serial engine DMA/interconnect",
+      "description": "SM8450 QUP/GPI interconnect routing.",
+      "author": "GhfunNiHe <131235947+GhfunNiHe@users.noreply.github.com>",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ]
+    },
+    {
+      "patch": "0057-arm64-dts-qcom-sm8450-switch-mdss-interconnects-to-primary-path.patch",
+      "origin": "external",
+      "commits": [
+        "76919e51fb57ff5f7854d786b8d6a5c618532b94"
+      ],
+      "sources": [
+        "https://github.com/GhfunNiHe/linux-marble"
+      ],
+      "component": "display interconnect",
+      "description": "SM8450 display primary-memory interconnect.",
+      "author": "GhfunNiHe <131235947+GhfunNiHe@users.noreply.github.com>"
+    },
+    {
+      "patch": "0058-interconnect-qcom-sm8450-drop-duplicate-disp-bcms-and-nodes.patch",
+      "origin": "external",
+      "commits": [
+        "cbff55092b1eff6d67dcce18a6d7f8f1284f678b"
+      ],
+      "sources": [
+        "https://github.com/GhfunNiHe/linux-marble"
+      ],
+      "component": "display interconnect",
+      "description": "SM8450 display interconnect topology.",
+      "author": "GhfunNiHe <131235947+GhfunNiHe@users.noreply.github.com>"
+    },
+    {
+      "patch": "0061-media-i2c-ov64b40-suspend-synchronously-in-stop-streaming.patch",
+      "origin": "external",
+      "commits": [
+        "f69af326abecdb6c179d47c23d816f64d8836001"
+      ],
+      "component": "main camera power sequencing",
+      "description": "OV64B40 synchronous stream shutdown.",
+      "sources": [],
+      "provenance": "author-and-commit-only",
+      "author": "hovapia30 <hovapia30@users.noreply.github.com>"
+    },
+    {
+      "origin": "local",
+      "commits": [],
+      "description": "Return initialization status to the runtime PM callback.",
+      "component": "camera I2C",
+      "patch": "0062-i2c-qcom-cci-return-initialization-status.patch",
+      "author": "Halhadus <eneshakans45@proton.me>"
+    },
+    {
+      "origin": "external",
+      "commits": [],
+      "sources": [
+        "https://lore.kernel.org/r/20261201-i2c-qcom-cci-recovery-v2-1-48042f71b624@pm.me",
+        "https://patchwork.kernel.org/project/linux-arm-msm/patch/20261201-i2c-qcom-cci-recovery-v2-1-48042f71b624@pm.me/mbox/"
+      ],
+      "description": "i2c: qcom-cci: Reset the controller when it resumes",
+      "component": "camera I2C recovery",
+      "patch": "0063-i2c-qcom-cci-reset-the-controller-when-it-resumes.patch",
+      "author": "Birk Skyum <birk.skyum@pm.me>",
+      "message_id": "20261201-i2c-qcom-cci-recovery-v2-1-48042f71b624@pm.me",
+      "provenance": "original mailing-list mbox; stable patch-id matches imported series"
+    },
+    {
+      "origin": "external",
+      "commits": [],
+      "sources": [
+        "https://lore.kernel.org/r/20261201-i2c-qcom-cci-recovery-v2-2-48042f71b624@pm.me",
+        "https://patchwork.kernel.org/project/linux-arm-msm/patch/20261201-i2c-qcom-cci-recovery-v2-2-48042f71b624@pm.me/mbox/"
+      ],
+      "description": "i2c: qcom-cci: Retry a timed-out first message after resetting",
+      "component": "camera I2C recovery",
+      "patch": "0064-i2c-qcom-cci-retry-a-timed-out-first-message.patch",
+      "author": "Birk Skyum <birk.skyum@pm.me>",
+      "message_id": "20261201-i2c-qcom-cci-recovery-v2-2-48042f71b624@pm.me",
+      "provenance": "original mailing-list mbox; stable patch-id matches imported series"
+    },
+    {
+      "patch": "0065-media-qcom-camss-preserve-sm8475-csiphy-lane-mask.patch",
+      "origin": "local",
+      "commits": [
+        "5f2f6fc7695f4c898f115a663ee76897ea6ca80f"
+      ],
+      "component": "main camera C-PHY",
+      "description": "SM8475 C-PHY trio lane mask.",
+      "author": "hovapia30 <hovapia30@users.noreply.github.com>",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ]
+    },
+    {
+      "patch": "0065a-media-qcom-camss-unwind-stream-failures.patch",
+      "origin": "external",
+      "commits": [
+        "1da8da3a8ee1a65d30a4095dfcd3e20ac881a2ce",
+        "dd79c893a0f0bd472fbc4e55eec227c442d69b7d"
+      ],
+      "author": "dianqk <dianqk@dianqk.net>",
+      "component": "camera pipeline",
+      "description": "Unwind failed camera stream transitions.",
+      "sources": [
+        "https://github.com/dianqk/nixos-android-devices/blob/17f4a785e2737d4635d2bf55369e519a635bde49/pkgs/linux-kernel/patches/camss-stream-unwind.patch"
+      ]
+    },
+    {
+      "patch": "0065b-media-qcom-camss-scale-the-c-phy-clock.patch",
+      "origin": "external",
+      "commits": [
+        "1a05e5d6a797c7a5a60262c5a8f6adea072fdd01",
+        "dcd33d51a8613d04873f68465d3139ee01d73aea"
+      ],
+      "author": "dianqk <dianqk@dianqk.net>",
+      "component": "camera pipeline",
+      "description": "C-PHY receiver clock derived from trio symbol rate.",
+      "sources": [
+        "https://github.com/dianqk/nixos-android-devices/blob/17f4a785e2737d4635d2bf55369e519a635bde49/pkgs/linux-kernel/patches/camss-csiphy-cphy-clock.patch"
+      ]
+    },
+    {
+      "patch": "0066-clk-qcom-gcc-sm8450-preserve-ufs-retention-and-poll-usb-gdscs.patch",
+      "origin": "local",
+      "commits": [
+        "a2c55f596bdcddd3e6a13f9c9c06eb7058ad9e12"
+      ],
+      "sources": [
+        "https://github.com/dianqk/nixos-android-devices"
+      ],
+      "component": "UFS/USB power domains",
+      "description": "UFS retention and USB power-domain polling.",
+      "author": "dianqk <dianqk@dianqk.net>",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ]
+    },
+    {
+      "patch": "0066a-phy-qcom-qmp-ufs-program-the-full-sm8475-init-sequence.patch",
+      "origin": "external",
+      "commits": [
+        "2e36daf26c2b144c1a9ea01e69c203006a9fd385",
+        "fe4a7212d138d810b89cc5d92e10a835908f2ed0"
+      ],
+      "author": "dianqk <dianqk@dianqk.net>",
+      "component": "UFS PHY",
+      "description": "SM8475 PHY initialization across supported gears.",
+      "sources": [
+        "https://github.com/LineageOS/android_kernel_qcom_sm8450/blob/952aa00564cbb2cc788378c97e08958c4b889758/drivers/phy/qualcomm/phy-qcom-ufs-qmp-v4-cape.h",
+        "https://github.com/dianqk/nixos-android-devices/blob/17f4a785e2737d4635d2bf55369e519a635bde49/pkgs/linux-kernel/sm7475/marble/patches/local/0085-phy-qcom-qmp-ufs-program-the-full-SM8475-init-sequen.patch"
+      ]
+    },
+    {
+      "patch": "0066b-clk-qcom-gcc-sm8450-select-gpll3-for-850mhz.patch",
+      "origin": "external",
+      "commits": [
+        "c5da958edc9cebd17b6fc1321e089e4d8d08211b",
+        "fb545a43b4115dbfb017a12997b987c53eb69310"
+      ],
+      "author": "Simayon <simayonthampi@gmail.com>",
+      "component": "UFS clocks",
+      "description": "850 MHz UFS clock source selection.",
+      "sources": [
+        "https://github.com/Simayon/linux/commit/fb545a43b4115dbfb017a12997b987c53eb69310"
+      ],
+      "provenance": "original-author raw commit mail; code matches imported commit"
+    },
+    {
+      "patch": "0067-soc-qcom-ubwc-match-the-sm8475-platform.patch",
+      "origin": "external",
+      "commits": [
+        "fc6408cb4bad69da9d3c5eec93964e3d2240be4a"
+      ],
+      "component": "display/GPU UBWC",
+      "description": "SM8475 UBWC configuration.",
+      "author": "Simayon <simayonthampi@gmail.com>",
+      "sources": [
+        "https://github.com/Simayon/linux/commit/fc6408cb4bad69da9d3c5eec93964e3d2240be4a"
+      ]
+    },
+    {
+      "patch": "0067a-dt-bindings-phy-describe-sm8475-dsi-phy.patch",
+      "origin": "external",
+      "commits": [
+        "a72cf65094ee5bc085b259d43336c52b9fb8fb9b",
+        "6670e6c211bd4e1150fedf85540e63afab30293d"
+      ],
+      "author": "Simayon <simayonthampi@gmail.com>",
+      "component": "display PHY",
+      "description": "SM8475 DSI PHY binding.",
+      "sources": [
+        "https://github.com/Simayon/linux/commit/6670e6c211bd4e1150fedf85540e63afab30293d"
+      ],
+      "provenance": "original-author raw commit mail; code matches imported commit"
+    },
+    {
+      "patch": "0067b-drm-msm-dsi-phy-add-sm8475-4nm-phy.patch",
+      "origin": "external",
+      "commits": [
+        "4d52a5a2fe03fa8ecde28002e2583a59e4e511ce",
+        "160e948c14bbf786e24262f962433b98697c2f16"
+      ],
+      "author": "Simayon <simayonthampi@gmail.com>",
+      "component": "display PHY",
+      "description": "SM8475 revision 4.3.2 DSI PHY configuration.",
+      "sources": [
+        "https://github.com/Simayon/linux/commit/160e948c14bbf786e24262f962433b98697c2f16"
+      ],
+      "provenance": "original-author raw commit mail; code matches imported commit"
+    },
+    {
+      "patch": "0067c-dt-bindings-display-describe-sm8475-controllers.patch",
+      "origin": "external",
+      "commits": [
+        "af2bac28dc82e1735be4d6050cc8375b7da57f4c",
+        "f509a95e7dbcc96ee07afb8582a89e6e1565ea9c"
+      ],
+      "author": "Simayon <simayonthampi@gmail.com>",
+      "component": "display controllers",
+      "description": "SM8475 display controller bindings.",
+      "sources": [
+        "https://github.com/Simayon/linux/commit/f509a95e7dbcc96ee07afb8582a89e6e1565ea9c"
+      ],
+      "provenance": "original-author raw commit mail; code matches imported commit"
+    },
+    {
+      "patch": "0067d-arm64-dts-qcom-select-the-sm8475-display-phy.patch",
+      "origin": "local",
+      "commits": [
+        "2bd19b2daab43484b37617a592d4e59db5d9883d"
+      ],
+      "author": "Simayon <simayonthampi@gmail.com>",
+      "component": "display description",
+      "description": "SM8475 display identities and revision 4.3.2 PHY selection.",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ]
+    },
+    {
+      "patch": "0067e-dt-bindings-display-allow-the-sm8475-dsi-phy.patch",
+      "origin": "local",
+      "commits": [
+        "af2bac28dc82e1735be4d6050cc8375b7da57f4c"
+      ],
+      "author": "Simayon <simayonthampi@gmail.com>",
+      "component": "display PHY binding",
+      "description": "SM8475 4 nm DSI PHY permitted by the MDSS child schema.",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ]
+    },
+    {
+      "patch": "0067f-misc-fastrpc-enable-sm8475-polling.patch",
+      "origin": "external",
+      "commits": [
+        "05cea58714c2c3347c82ff5bc3a471d912c0c342",
+        "971cf27446944bda2a5cf7ef86cde41c7feacb06"
+      ],
+      "author": "Simayon <simayonthampi@gmail.com>",
+      "component": "DSP RPC",
+      "description": "Enable the SM8475 firmware polling capability.",
+      "sources": [
+        "https://github.com/Simayon/linux/commit/971cf27446944bda2a5cf7ef86cde41c7feacb06"
+      ],
+      "provenance": "original-author raw commit mail; code matches imported commit"
+    },
+    {
+      "patch": "0068-drm-msm-dpu-retain-dsc-state-throughout-video-scanout.patch",
+      "origin": "local",
+      "commits": [],
+      "component": "display DSC",
+      "description": "Video-mode DSC state lifetime.",
+      "author": "Halhadus <eneshakans45@proton.me>"
+    },
+    {
+      "origin": "external",
+      "commits": [
+        "4da726edbf82d42f6b37c1c579859afa5863db52",
+        "c2ef7369ce121e887a4d2a69d7cfc0e984a95ca0"
+      ],
+      "sources": [
+        "https://github.com/Xlie-Electronic-Customs/linux"
+      ],
+      "description": "drm/msm/dpu/ add normal support for DSC 1.2 color scheme",
+      "component": "display DSC",
+      "patch": "0069-drm-msm-dpu-add-normal-support-for-dsc-1-2-color-scheme.patch",
+      "author": "Nazar Kompanets <xlie7669@gmail.com>"
+    },
+    {
+      "patch": "0070-drm-msm-dsi-program-the-dsc-1-2-rate-control-parameters.patch",
+      "origin": "local",
+      "commits": [
+        "83300af51603aa5fa7626729ebb17967720f47f9"
+      ],
+      "sources": [
+        "https://github.com/denialwm/linux-perpetua",
+        "https://github.com/Xlie-Electronic-Customs/linux"
+      ],
+      "component": "display DSC",
+      "description": "Select DSC 1.2 rate-control parameters and derive the initial offset from the slice height.",
+      "author": "Doctor Logix <doctor.logix@gmail.com>",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ]
+    },
+    {
+      "patch": "0070a-drm-msm-dpu-keep-peak-bandwidth-above-average.patch",
+      "origin": "local",
+      "commits": [
+        "183c4eb728a1b031019af14c790ceed6346c682c"
+      ],
+      "author": "Doctor Logix <doctor.logix@gmail.com>",
+      "component": "display bandwidth",
+      "description": "Peak bandwidth bounded by the average scanout vote.",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ]
+    },
+    {
+      "patch": "0071-asoc-qcom-audioreach-align-shared-memory-read-done-v2-descriptor-with-hardware.patch",
+      "origin": "local",
+      "commits": [
+        "da0093af266f55e183a3769d14a14be76704b933",
+        "bc5e52db136e737a335fe0eb935361b97484cc2c"
+      ],
+      "component": "microphone capture",
+      "description": "AudioReach shared-memory capture descriptor.",
+      "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>"
+    },
+    {
+      "patch": "0072-soc-qcom-apr-validate-gpr-frames-and-drain-released-ports.patch",
+      "origin": "local",
+      "commits": [
+        "b066128de9e75f413833bb5a6c346fb44d5e0f17"
+      ],
+      "component": "AudioReach call audio",
+      "sources": [
+        "https://github.com/Halhadus/marble-call-audio/tree/8016413cda4f8acf340754ce3d09251fa37e12da/patches/kernel"
+      ],
+      "description": "apr: validate GPR frames and drain released ports.",
+      "author": "Halhadus <eneshakans45@proton.me>"
+    },
+    {
+      "patch": "0072a-soc-qcom-apr-deliver-probe-replies.patch",
+      "origin": "external",
+      "commits": [
+        "e8758b2600fe2b50aa6c6f7230ea18fafaa82412"
+      ],
+      "author": "Doctor Logix <doctor.logix@gmail.com>",
+      "component": "AudioReach transport",
+      "description": "Dispatch GPR responses while the service driver probes.",
+      "sources": [
+        "https://github.com/denialwm/linux-perpetua/commit/e8758b2600fe2b50aa6c6f7230ea18fafaa82412"
+      ]
+    },
+    {
+      "patch": "0073-asoc-qcom-audioreach-support-voice-graph-descriptors.patch",
+      "origin": "local",
+      "commits": [
+        "775597bc000e03416fd8b090fd5d0f546ebe3e89"
+      ],
+      "component": "AudioReach call audio",
+      "sources": [
+        "https://github.com/Halhadus/marble-call-audio/tree/8016413cda4f8acf340754ce3d09251fa37e12da/patches/kernel"
+      ],
+      "description": "audioreach: support voice graph descriptors.",
+      "author": "Halhadus <eneshakans45@proton.me>"
+    },
+    {
+      "patch": "0074-asoc-qcom-q6apm-preserve-graph-and-mapping-ownership-on-errors.patch",
+      "origin": "local",
+      "commits": [
+        "c68ca032d7fd32bc5e929b0bfdb7f00a76852232"
+      ],
+      "component": "AudioReach call audio",
+      "sources": [
+        "https://github.com/Halhadus/marble-call-audio/tree/8016413cda4f8acf340754ce3d09251fa37e12da/patches/kernel"
+      ],
+      "description": "q6apm: preserve graph and mapping ownership on errors.",
+      "author": "Halhadus <eneshakans45@proton.me>"
+    },
+    {
+      "patch": "0075-asoc-qcom-q6apm-add-hostless-graph-transport.patch",
+      "origin": "local",
+      "commits": [
+        "e073165466b8ce0c75748ecceb3907672731ce36"
+      ],
+      "component": "AudioReach call audio",
+      "sources": [
+        "https://github.com/Halhadus/marble-call-audio/tree/8016413cda4f8acf340754ce3d09251fa37e12da/patches/kernel"
+      ],
+      "description": "q6apm: add hostless graph transport.",
+      "author": "Halhadus <eneshakans45@proton.me>"
+    },
+    {
+      "patch": "0076-asoc-qcom-q6apm-dai-retain-dma-until-dsp-teardown-completes.patch",
+      "origin": "local",
+      "commits": [
+        "5f4b6e08fa626bf0caac19a2454b51db89380130"
+      ],
+      "component": "AudioReach call audio",
+      "sources": [
+        "https://github.com/Halhadus/marble-call-audio/tree/8016413cda4f8acf340754ce3d09251fa37e12da/patches/kernel"
+      ],
+      "description": "q6apm-dai: retain DMA until DSP teardown completes.",
+      "author": "Halhadus <eneshakans45@proton.me>"
+    },
+    {
+      "patch": "0076a-asoc-qcom-q6dma-reset-the-channel-map.patch",
+      "origin": "external",
+      "commits": [
+        "9f578c92a5abb55433d657eef163810c7c631430"
+      ],
+      "author": "Birk Skyum <birk.skyum@pm.me>",
+      "component": "audio DMA",
+      "description": "Codec DMA channel-map initialization.",
+      "sources": [
+        "https://lore.kernel.org/r/20261018220857.16819-1-birk.skyum@pm.me"
+      ]
+    },
+    {
+      "patch": "0077-asoc-lpass-tx-macro-track-and-mute-capture-channels.patch",
+      "origin": "local",
+      "commits": [
+        "eb17f8d74e6d263d02e4e8306481f5c9c09b31fa",
+        "aad249d154331e8978ca4bef3d5d98b0e0babd8c"
+      ],
+      "component": "AudioReach call audio",
+      "sources": [
+        "https://github.com/Halhadus/marble-call-audio/tree/8016413cda4f8acf340754ce3d09251fa37e12da/patches/kernel"
+      ],
+      "description": "track and mute capture channels.",
+      "author": "Halhadus <eneshakans45@proton.me>"
+    },
+    {
+      "patch": "0077a-asoc-codecs-lpass-tx-macro-enable-swr-mic-clocks.patch",
+      "origin": "external",
+      "commits": [],
+      "sources": [
+        "https://lore.kernel.org/r/20261219-lpass-tx-swr-mic-clk-v1-1-ecbab5e9a783@fromdisposition.org"
+      ],
+      "component": "microphone capture",
+      "description": "Restore volatile analog SoundWire microphone clocks whenever a decimator powers up.",
+      "author": "Demeter Barna <me@fromdisposition.org>"
+    },
+    {
+      "patch": "0078-asoc-qcom-sdw-preserve-codec-stream-ownership.patch",
+      "origin": "local",
+      "commits": [
+        "bff365c86f86826f41271296075ed1399aef1543"
+      ],
+      "component": "AudioReach call audio",
+      "sources": [
+        "https://github.com/Halhadus/marble-call-audio/tree/8016413cda4f8acf340754ce3d09251fa37e12da/patches/kernel"
+      ],
+      "description": "sdw: preserve codec stream ownership.",
+      "author": "Halhadus <eneshakans45@proton.me>"
+    },
+    {
+      "patch": "0078a-asoc-codecs-wcd-common-propagate-bus-config-errors.patch",
+      "origin": "external",
+      "commits": [
+        "f5c6992ba4118cfcd6df51186419542f5335ede0"
+      ],
+      "author": "Andrey Karelin <a.karelin@ideco.ru>",
+      "component": "SoundWire codec",
+      "description": "Propagate clock-divider programming failures.",
+      "sources": [
+        "https://lore.kernel.org/r/20261016143341.417876-3-a.karelin@ideco.ru"
+      ]
+    },
+    {
+      "patch": "0078b-asoc-codecs-wcd-common-check-irq-status-reads.patch",
+      "origin": "local",
+      "commits": [
+        "a715d03b1e0f5f6f1d0c700eff65787820472de6"
+      ],
+      "author": "mzak <mzak.amin@gmail.com>",
+      "component": "SoundWire interrupts",
+      "description": "Terminate codec IRQ processing when status registers cannot be read.",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ]
+    },
+    {
+      "patch": "0078c-asoc-codecs-wcd-mbhc-resume-for-plug-detection.patch",
+      "origin": "local",
+      "commits": [],
+      "author": "Halhadus <eneshakans45@proton.me>",
+      "component": "headphone detection",
+      "description": "Hold the codec runtime-PM reference during plug detection."
+    },
+    {
+      "patch": "0079-asoc-aw88261-retain-per-profile-volume-and-playback-mute.patch",
+      "origin": "local",
+      "commits": [
+        "4c23e87f2772e1398fe70e0c3565de3f4bb9cdc8"
+      ],
+      "component": "AudioReach call audio",
+      "sources": [
+        "https://github.com/Halhadus/marble-call-audio/tree/8016413cda4f8acf340754ce3d09251fa37e12da/patches/kernel"
+      ],
+      "description": "Per-profile volume, playback mute and DAPM-controlled asynchronous amplifier startup.",
+      "author": "Halhadus <eneshakans45@proton.me>"
+    },
+    {
+      "patch": "0080-asoc-qcom-q6apm-add-hostless-voice-session-control.patch",
+      "origin": "local",
+      "commits": [
+        "620d0b38161b3b8eb4d6bcbae5da740e461486aa"
+      ],
+      "component": "AudioReach call audio",
+      "sources": [
+        "https://github.com/Halhadus/marble-call-audio/tree/8016413cda4f8acf340754ce3d09251fa37e12da/patches/kernel"
+      ],
+      "description": "Hostless voice sessions with private modem-class backends, an audio-class policy PCM, nonpersistent requests and read-only call status.",
+      "author": "Halhadus <eneshakans45@proton.me>"
+    },
+    {
+      "patch": "0081-asoc-qcom-sc8280xp-connect-marble-handset-voice-routes.patch",
+      "origin": "local",
+      "commits": [
+        "e21870ba92a9f5c6802f2f797f5f68c9ed8448c1"
+      ],
+      "component": "AudioReach call audio",
+      "sources": [
+        "https://github.com/Halhadus/marble-call-audio/tree/8016413cda4f8acf340754ce3d09251fa37e12da/patches/kernel"
+      ],
+      "description": "sc8280xp: connect Marble handset voice routes.",
+      "author": "Halhadus <eneshakans45@proton.me>"
+    }
+  ],
+  "uboot": {
+    "upstream": "https://source.denx.de/u-boot/u-boot.git",
+    "base": "8d7bc8add17bbc69a58dfe0002eea039dd2dc1bc",
+    "changes": [
+      {
+        "origin": "local",
+        "commits": [
+          "4dbdd148110b0dcc1a66d881ba25a3c9a51d0469"
+        ],
+        "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>",
+        "subject": "clk: qcom: sm8450: add GCC clock driver for SM8450/SM8475"
+      },
+      {
+        "origin": "local",
+        "commits": [
+          "e031b35b8d6814699ec0dba7cf65b5d4be7e8549"
+        ],
+        "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>",
+        "subject": "clk: stub: add SM8450 RPMh clock controller"
+      },
+      {
+        "origin": "local",
+        "commits": [
+          "d1bdef8ad28b8521021ee3e4e9227e78196bb9e0"
+        ],
+        "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>",
+        "subject": "gpio: qcom_spmi_gpio: add PM8350, PM8350B and PM8350C"
+      },
+      {
+        "origin": "local",
+        "commits": [
+          "4187476599ea48fface9e0ba79f7baf501aca394"
+        ],
+        "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>",
+        "subject": "power: regulator: qcom-rpmh: add PM8350 regulators"
+      },
+      {
+        "origin": "local",
+        "commits": [
+          "77f59ff5d293b77092d5a8e29c7ccb305eb9b8ec"
+        ],
+        "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>",
+        "subject": "phy: qcom: qmp-ufs: add SM8475 support"
+      },
+      {
+        "origin": "local",
+        "commits": [
+          "d5d8d76c4e6c815d7c193d76ce45673ba7911c2f"
+        ],
+        "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>",
+        "subject": "mach-snapdragon: add support for SM8450 and SM8475 platforms"
+      },
+      {
+        "origin": "local",
+        "commits": [
+          "d86021534e0d379c1cb51c4a055aa1c872b8b54c"
+        ],
+        "author": "Halhadus <eneshakans45@proton.me>",
+        "subject": "pinctrl: qcom: support SM8450 and use literal pin names"
+      },
+      {
+        "origin": "local",
+        "commits": [
+          "e90d6001db6fd52ac76707a9b90fab8a8001c340"
+        ],
+        "author": "Halhadus <eneshakans45@proton.me>",
+        "subject": "phy: qcom: power and reset the Marble eUSB2 repeater"
+      },
+      {
+        "origin": "local",
+        "commits": [
+          "af2730c8352a7b0300de7d5bdc66f7d733f1429c"
+        ],
+        "author": "Halhadus <eneshakans45@proton.me>",
+        "subject": "board: qualcomm: add Marble with standard extlinux boot"
+      },
+      {
+        "origin": "local",
+        "commits": [],
+        "author": "Halhadus <eneshakans45@proton.me>",
+        "files": [
+          "arch/arm/mach-snapdragon/Kconfig",
+          "board/qualcomm/xiaomi-marble.config",
+          "board/qualcomm/xiaomi-marble.env"
+        ],
+        "description": "Marble kernel load offset and userdata block mapping."
+      }
+    ]
+  },
+  "audio": [
+    {
+      "files": [
+        "device/testing/device-xiaomi-marble/alsa-ucm-conf/HiFi.conf",
+        "device/testing/device-xiaomi-marble/alsa-ucm-conf/VoiceCall.conf"
+      ],
+      "origin": "local",
+      "author": "Halhadus <eneshakans45@proton.me>",
+      "commits": [
+        "8016413cda4f8acf340754ce3d09251fa37e12da"
+      ],
+      "sources": [
+        "https://github.com/Halhadus/marble-call-audio"
+      ],
+      "references": [
+        {
+          "repository": "https://github.com/hovapia30/marble-pkgs",
+          "revision": "ebfd080ca663d37acaca9870b2354d5833e9e404",
+          "path": "packages/marble-device-support/files/alsa/ucm2",
+          "scope": "Independent media playback front ends; hardware routing reference."
+        }
+      ]
+    },
+    {
+      "files": [
+        "device/testing/firmware-xiaomi-marble/SM7475-Xiaomi-Marble.m4"
+      ],
+      "origin": "local",
+      "author": "Halhadus <eneshakans45@proton.me>",
+      "commits": [],
+      "dependencies": [
+        {
+          "repository": "https://github.com/linux-msm/audioreach-topology",
+          "revision": "592149f12d1606ba905f4a70dfa4d436c3aac160",
+          "license": "BSD-3-Clause"
+        }
+      ]
+    }
+  ]
+}
