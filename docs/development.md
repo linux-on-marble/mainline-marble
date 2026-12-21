@@ -7,7 +7,7 @@ The port uses three source repositories:
 - [firmware-xiaomi-marble](https://github.com/linux-on-marble/firmware-xiaomi-marble): device firmware and sensor data.
 
 This repository supplies the installation tools and project documentation.
-[origins.json](../origins.json) records kernel patch provenance and source commits.
+[origins.json](../origins.json) records kernel and userspace patch provenance and source commits.
 
 ## Kernel changes
 

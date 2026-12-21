@@ -1657,5 +1657,24 @@
         }
       ]
     }
+  ],
+  "userspace_patches": [
+    {
+      "patch": "temp/libcamera/0003-libipa-add-marble-camera-sensors.patch",
+      "origin": "local",
+      "commits": [
+        "8dcb481fc2ce91794fd294630e06f15a52ec7513",
+        "865fb12ddfb0aaa1496a9c479be7e017df3aac9c"
+      ],
+      "author": "dianqk <dianqk@dianqk.net>",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ],
+      "sources": [
+        "https://github.com/nixos-android-devices/nixos-android-devices/blob/865fb12ddfb0aaa1496a9c479be7e017df3aac9c/pkgs/libcamera/marble.patch"
+      ],
+      "component": "camera sensor helpers",
+      "description": "libcamera gain conversion and static properties matching the Marble V4L2 drivers."
+    }
   ]
 }
