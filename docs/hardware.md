@@ -133,7 +133,9 @@ The amplifier DVDD connections remain unresolved board-description requirements.
 
 Hardware codec availability does not imply that every camera or media application
 uses it. GStreamer can provide the hardware codec pipeline. Camera capture remains
-limited by the sensor modes, ISP configuration and missing lens controls.
+limited by the sensor modes, ISP configuration and missing lens controls. The
+standard libcamera package supports capture; optional sensor helpers are
+described in [development](development.md).
 
 ## Sensors and auxiliary processors
 

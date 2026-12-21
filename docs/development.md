@@ -47,6 +47,25 @@ Deploy kernel, modules and DTB together. Confirm that `/boot` is mounted before 
 package update. Test affected hardware on the phone; a successful build or a
 registered device is insufficient evidence of functional support.
 
+## Optional userspace patches
+
+Camera capture works with the standard libcamera package. The patched libcamera
+package in `pmaports/temp/libcamera/` additionally provides sensor-specific gain
+handling for Marble. It is not a required device dependency.
+
+To build the patched package manually:
+
+```sh
+pmbootstrap --aports ../pmaports build --arch=aarch64 --force libcamera
+```
+
+Install matching versions of the library and its IPA and application subpackages.
+A suitable cached package can be reused during normal installation.
+
+For GNSS experiments, [ModemManager MR !1463](https://gitlab.freedesktop.org/mobile-broadband/ModemManager/-/merge_requests/1463)
+provides AFW client registration and position-report handling. It requires libqmi
+with LOC client identification support and is not required for installation.
+
 ## Reporting problems
 
 Include the kernel version, installed device package versions, a description of

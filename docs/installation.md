@@ -18,6 +18,9 @@ pmbootstrap --aports ../pmaports init
 pmbootstrap --aports ../pmaports build firmware-xiaomi-marble linux-xiaomi-marble device-xiaomi-marble
 ```
 
+Optional userspace patches are described in [development](development.md);
+they are not required for installation.
+
 For dual boot, create separate boot and root filesystem images:
 
 ```sh
