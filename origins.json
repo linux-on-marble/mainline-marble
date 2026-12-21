@@ -1312,6 +1312,222 @@
       ],
       "description": "sc8280xp: connect Marble handset voice routes.",
       "author": "Halhadus <eneshakans45@proton.me>"
+    },
+    {
+      "patch": "0082-scsi-ufs-qcom-power-down-sm8450-during-system-suspend.patch",
+      "origin": "local",
+      "commits": [
+        "7ab8e1ad998d0379759559f228cce8ab147180c9",
+        "c56103c02da1bf12791d9feb518870a875ca9f4b",
+        "ebb5313b0a2a6080adfd0f1d8bfca2960648381e"
+      ],
+      "author": "dianqk <dianqk@dianqk.net>",
+      "sources": [
+        "https://github.com/nixos-android-devices/nixos-android-devices/blob/865fb12ddfb0aaa1496a9c479be7e017df3aac9c/pkgs/linux-kernel/sm7475/marble/patches/local/0081-scsi-ufs-qcom-Power-down-the-controller-device-durin.patch"
+      ],
+      "component": "UFS suspend",
+      "description": "scsi: ufs: qcom: Power down the controller/device during system suspend for SM8450"
+    },
+    {
+      "patch": "0083-dt-bindings-clock-qcom-gcc-sm8450-add-cx-domain.patch",
+      "origin": "external",
+      "commits": [
+        "4de0860a340888fd2582681facbceda71b375617"
+      ],
+      "author": "Abel Vesa <abel.vesa@oss.qualcomm.com>",
+      "sources": [
+        "https://github.com/torvalds/linux/commit/4de0860a340888fd2582681facbceda71b375617"
+      ],
+      "component": "GCC power-domain binding",
+      "description": "dt-bindings: clock: qcom: gcc-sm8450: Add CX power domain"
+    },
+    {
+      "patch": "0084-clk-qcom-gcc-sm8450-enable-runtime-pm.patch",
+      "origin": "external",
+      "commits": [
+        "6742c3ce04e5d52f718e4b562d0a1d817e1d76db"
+      ],
+      "author": "Abel Vesa <abel.vesa@oss.qualcomm.com>",
+      "sources": [
+        "https://github.com/torvalds/linux/commit/6742c3ce04e5d52f718e4b562d0a1d817e1d76db"
+      ],
+      "component": "GCC runtime PM",
+      "description": "clk: qcom: gcc-sm8450: Tie the CX power domain to controller"
+    },
+    {
+      "patch": "0085-arm64-dts-qcom-sm8450-connect-gcc-to-cx.patch",
+      "origin": "external",
+      "commits": [
+        "f1586048fb1dabb91c82fbe11557e505587973d3"
+      ],
+      "author": "Abel Vesa <abel.vesa@oss.qualcomm.com>",
+      "sources": [
+        "https://github.com/torvalds/linux/commit/f1586048fb1dabb91c82fbe11557e505587973d3"
+      ],
+      "component": "GCC CX dependency",
+      "description": "arm64: dts: qcom: sm8450: Add GCC CX power domain"
+    },
+    {
+      "patch": "0086-dt-bindings-ufs-qcom-add-sm8475-controller.patch",
+      "origin": "local",
+      "commits": [
+        "b497cb5ed3f949753d8fdde6ad4aefd27512f9be",
+        "4b4a98e20840061480c7c56f77daf46073ffa188"
+      ],
+      "author": "dianqk <dianqk@dianqk.net>",
+      "sources": [
+        "https://github.com/nixos-android-devices/nixos-android-devices/blob/865fb12ddfb0aaa1496a9c479be7e017df3aac9c/pkgs/linux-kernel/sm7475/marble/patches/local/0087-dt-bindings-ufs-qcom-sc7180-ufshc-Add-SM8475-UFS-con.patch"
+      ],
+      "component": "UFS controller binding",
+      "description": "dt-bindings: ufs: qcom,sc7180-ufshc: Add SM8475 UFS controller"
+    },
+    {
+      "patch": "0087-scsi-ufs-qcom-add-sm8475-turbo-mode.patch",
+      "origin": "local",
+      "commits": [
+        "92182332c4956032d686da8b9de69101e4751519",
+        "9ec9fe5f97e21c5b9793c1113f1eb05af85803e2"
+      ],
+      "author": "dianqk <dianqk@dianqk.net>",
+      "sources": [
+        "https://github.com/nixos-android-devices/nixos-android-devices/blob/865fb12ddfb0aaa1496a9c479be7e017df3aac9c/pkgs/linux-kernel/sm7475/marble/patches/local/0088-scsi-ufs-qcom-Add-the-SM8475-turbo-mode-configuratio.patch",
+        "https://github.com/LineageOS/android_kernel_qcom_sm8450/blob/952aa00564cbb2cc788378c97e08958c4b889758/drivers/scsi/ufs/ufs-qcom.c"
+      ],
+      "component": "UFS turbo configuration",
+      "description": "scsi: ufs: qcom: Add the SM8475 turbo mode configuration"
+    },
+    {
+      "patch": "0088-arm64-dts-qcom-sm8475-add-ufs-operating-points.patch",
+      "origin": "local",
+      "commits": [
+        "1e332b15e50bdac3f177bd1322d991ec28b05f10",
+        "66e218285172f08d3a2425a31f543ef26edfe10f"
+      ],
+      "author": "dianqk <dianqk@dianqk.net>",
+      "sources": [
+        "https://github.com/nixos-android-devices/nixos-android-devices/blob/865fb12ddfb0aaa1496a9c479be7e017df3aac9c/pkgs/linux-kernel/sm7475/marble/patches/local/0089-arm64-dts-qcom-sm8475-describe-UFS-operating-points-.patch",
+        "https://github.com/LineageOS/android_kernel_qcom_sm8450/blob/952aa00564cbb2cc788378c97e08958c4b889758/drivers/clk/qcom/gcc-waipio.c"
+      ],
+      "component": "UFS voltage and frequency",
+      "description": "arm64: dts: qcom: sm8475: describe UFS operating points with CX levels"
+    },
+    {
+      "patch": "0089-power-supply-qcom-battmgr-report-sm8475-usb-port-type.patch",
+      "origin": "local",
+      "commits": [
+        "c596a687a675019371598ff15d0083d71e537f33",
+        "6a5eef2c0a67f484191420dba4e7aebcae9748a1"
+      ],
+      "author": "dianqk <dianqk@dianqk.net>",
+      "sources": [
+        "https://github.com/nixos-android-devices/nixos-android-devices/blob/865fb12ddfb0aaa1496a9c479be7e017df3aac9c/pkgs/linux-kernel/sm7475/marble/patches/local/0104-power-supply-qcom_battmgr-report-the-SM8475-USB-port.patch"
+      ],
+      "component": "USB charger classification",
+      "description": "power: supply: qcom_battmgr: report the SM8475 USB port type"
+    },
+    {
+      "patch": "0090-arm64-dts-qcom-marble-disable-unsupported-qce.patch",
+      "origin": "local",
+      "commits": [
+        "688a58a1cd9f7a59fce7c464e7440e0b26e258b4"
+      ],
+      "author": "dianqk <dianqk@dianqk.net>",
+      "sources": [
+        "https://github.com/nixos-android-devices/nixos-android-devices/blob/865fb12ddfb0aaa1496a9c479be7e017df3aac9c/pkgs/linux-kernel/sm7475/marble/patches/local/0080-arm64-dts-qcom-sm8475-xiaomi-marble-disable-unsuppor.patch"
+      ],
+      "component": "idle power",
+      "description": "arm64: dts: qcom: marble: disable the unsupported QCE consumer"
+    },
+    {
+      "patch": "0092-dt-bindings-media-galaxycore-gc02m1.patch",
+      "origin": "local",
+      "commits": [],
+      "sources": [],
+      "component": "macro camera binding",
+      "author": "Halhadus <eneshakans45@proton.me>",
+      "description": "dt-bindings: media: document the GalaxyCore GC02M1 sensor"
+    },
+    {
+      "patch": "0093-media-i2c-add-galaxycore-gc02m1.patch",
+      "origin": "local",
+      "commits": [
+        "2d7a4e793e10cecf514de8d87e73163f3a4e3a39",
+        "3adf74cc64c0043b9816e904cf89634661f014a1"
+      ],
+      "sources": [
+        "https://github.com/nixos-android-devices/nixos-android-devices/blob/865fb12ddfb0aaa1496a9c479be7e017df3aac9c/pkgs/linux-kernel/sm7475/marble/patches/local/0100-media-i2c-add-a-GalaxyCore-GC02M1-driver.patch",
+        "https://github.com/armbian/linux-rockchip/pull/609"
+      ],
+      "component": "macro camera",
+      "contributors": [
+        "Rockchip Electronics Co., Ltd."
+      ],
+      "provenance": "Marble 19.2 MHz implementation; analogue gain steps derive from the Rockchip GC02M1 driver.",
+      "author": "dianqk <dianqk@dianqk.net>",
+      "description": "media: i2c: add a GalaxyCore GC02M1 driver",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ],
+      "related_implementations": [
+        {
+          "author": "Doctor Logix <doctor.logix@gmail.com>",
+          "commit": "8a3219750775be49f2586fd7d440701ea0cbc9c9",
+          "url": "https://github.com/denialwm/linux-perpetua/commit/8a3219750775be49f2586fd7d440701ea0cbc9c9",
+          "relationship": "Separate sensor implementation; not the patch imported here."
+        }
+      ]
+    },
+    {
+      "patch": "0094-dt-bindings-media-samsung-s5k3p9.patch",
+      "origin": "local",
+      "commits": [],
+      "sources": [],
+      "component": "front camera binding",
+      "author": "Halhadus <eneshakans45@proton.me>",
+      "description": "dt-bindings: media: document the Samsung S5K3P9 sensor"
+    },
+    {
+      "patch": "0095-media-i2c-add-samsung-s5k3p9.patch",
+      "origin": "local",
+      "commits": [
+        "3709d53bb23749d8e84c9d757b34af47abed4527"
+      ],
+      "sources": [
+        "https://github.com/nixos-android-devices/nixos-android-devices/blob/865fb12ddfb0aaa1496a9c479be7e017df3aac9c/pkgs/linux-kernel/sm7475/marble/patches/local/0101-media-i2c-add-a-Samsung-S5K3P9-driver.patch"
+      ],
+      "component": "front camera",
+      "author": "dianqk <dianqk@dianqk.net>",
+      "description": "media: i2c: add a Samsung S5K3P9 driver",
+      "co_authors": [
+        "Halhadus <eneshakans45@proton.me>"
+      ],
+      "related_implementations": [
+        {
+          "author": "Doctor Logix <doctor.logix@gmail.com>",
+          "commit": "bf66c1f0dc6adcb3dd490bd39b05a6f3b3c2cd49",
+          "url": "https://github.com/denialwm/linux-perpetua/commit/bf66c1f0dc6adcb3dd490bd39b05a6f3b3c2cd49",
+          "relationship": "Separate sensor implementation; not the patch imported here."
+        }
+      ],
+      "provenance": "Marble S5K3P9SP04 implementation, distinct from the OnePlus module implementation linked below."
+    },
+    {
+      "patch": "0096-arm64-dts-qcom-marble-connect-front-and-macro-cameras.patch",
+      "origin": "local",
+      "commits": [
+        "746a5e2e37836e410310e64bdc459a78397cfa48",
+        "dcee2605958a31d177af78f166f72877184f3c22"
+      ],
+      "sources": [
+        "https://github.com/nixos-android-devices/nixos-android-devices/blob/865fb12ddfb0aaa1496a9c479be7e017df3aac9c/pkgs/linux-kernel/sm7475/marble/patches/local/0103-arm64-dts-qcom-sm8475-xiaomi-marble-wire-the-cameras.patch"
+      ],
+      "component": "camera board connections",
+      "author": "hovapia30 <hovapia30@users.noreply.github.com>",
+      "description": "Front and macro camera board connections adapted to the selected sensor drivers.",
+      "co_authors": [
+        "dianqk <dianqk@dianqk.net>",
+        "Halhadus <eneshakans45@proton.me>"
+      ]
     }
   ],
   "uboot": {

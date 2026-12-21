@@ -8,9 +8,12 @@ limitations.
 ## Build Nura
 
 Use the Marble pmaports checkout with pmbootstrap. Select `xiaomi-marble`, the
-desired user interface and a username during initialization.
+desired user interface and a username during initialization. Add the Nura upstream
+remote once before initialization; pmbootstrap reads channel information from it.
 
 ```sh
+git -C ../pmaports remote add upstream https://gitlab.nura.eco/nura/pmaports.git
+git -C ../pmaports fetch --no-tags upstream main
 pmbootstrap --aports ../pmaports init
 pmbootstrap --aports ../pmaports build firmware-xiaomi-marble linux-xiaomi-marble device-xiaomi-marble
 ```

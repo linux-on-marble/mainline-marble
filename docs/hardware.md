@@ -124,7 +124,8 @@ The amplifier DVDD connections remain unresolved board-description requirements.
 | Camera supplies | Two PM8008 PMICs and board regulators | Working |
 | Camera processing | libcamera simple pipeline and software ISP | Working |
 | Main-camera autofocus and OIS | — | Not implemented |
-| Front and macro cameras | — | Not implemented |
+| Front camera | Samsung S5K3P9, four-lane D-PHY | Unverified; 2304 × 1728 RAW10 mode |
+| Macro camera | GalaxyCore GC02M1, one-lane D-PHY | Unverified; 1600 × 1200 RAW10 mode |
 | Rear flash | PM8350C flash LED, channels 1 and 4 | Unverified |
 | Video processor | Qualcomm VPU2, Iris V4L2 | Working |
 | Hardware video decoding | Iris | Working |
