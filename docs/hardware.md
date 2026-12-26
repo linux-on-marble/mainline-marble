@@ -84,7 +84,7 @@ sectors. See [installation](installation.md) for supported storage layouts.
 | Mobile data | IPA and NetworkManager | Working; use SIM slot 1 |
 | GNSS | QMI LOC and modem GNSS engine | Working with Android-framework client registration |
 | Assisted GNSS | XTRA orbit data | Not working |
-| NFC | — | Not implemented |
+| NFC | NXP NCI I2C, Linux NFC interface | Integrated; controller initialization and tag reading are unverified |
 
 Wi-Fi signal strength and throughput are known problems. Factory WLAN MAC address
 provisioning is not implemented; the connection address can differ from the
@@ -121,9 +121,10 @@ The amplifier DVDD connections remain unresolved board-description requirements.
 | Camera control | Qualcomm CCI, two controllers | Working |
 | Main camera | OV64B40, C-PHY | Working at 4624 × 3472 RAW10 |
 | Ultrawide camera | IMX355, D-PHY | Working |
-| Camera supplies | Two PM8008 PMICs and board regulators | Working |
+| Camera supplies | PM8008J and board regulators | Working |
 | Camera processing | libcamera simple pipeline and software ISP | Working |
-| Main-camera autofocus and OIS | — | Not implemented |
+| Main-camera lens control | GT9764 with the DW9768 V4L2 driver | Integrated; lens movement and focus range are unverified |
+| Main-camera OIS | — | Not implemented |
 | Front camera | Samsung S5K3P9, four-lane D-PHY | Working at 2304 × 1728 RAW10 |
 | Macro camera | GalaxyCore GC02M1, one-lane D-PHY | Working at 1600 × 1200 RAW10 |
 | Rear flash | PM8350C flash LED, channels 1 and 4 | Unverified |
@@ -133,7 +134,7 @@ The amplifier DVDD connections remain unresolved board-description requirements.
 
 Hardware codec availability does not imply that every camera or media application
 uses it. GStreamer can provide the hardware codec pipeline. Camera capture remains
-limited by the sensor modes, ISP configuration and missing lens controls. The
+limited by the sensor modes, ISP configuration and camera application support. The
 standard libcamera package supports capture; optional sensor helpers are
 described in [development](development.md).
 
