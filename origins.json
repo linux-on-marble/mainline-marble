@@ -1,6 +1,6 @@
 {
   "repository": "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git",
-  "revision": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5",
+  "revision": "87b69755cfd30f028f8f8822a7f1ea88036f7d88",
   "patches": [
     {
       "patch": "0001-dt-bindings-sound-aw88395-describe-aw88263s.patch",
@@ -32,7 +32,8 @@
       "commits": [],
       "component": "USB PHY",
       "description": "SM8475 eUSB2 PHY binding.",
-      "author": "Halhadus <eneshakans45@proton.me>"
+      "author": "Halhadus <eneshakans45@proton.me>",
+      "adaptation": "Rebased on Linux 7.4."
     },
     {
       "patch": "0005-fromlist-dt-bindings-pinctrl-qcom-sm8450-tlmm-add-compatible-for-sm8475.patch",
@@ -43,7 +44,8 @@
       ],
       "sources": [
         "https://github.com/sm8450-mainline/linux",
-        "https://github.com/sm8450-mainline/linux/commit/8be0118129a1f0e43666a81f9a9008ba6c9e66a7"
+        "https://github.com/sm8450-mainline/linux/commit/8be0118129a1f0e43666a81f9a9008ba6c9e66a7",
+        "https://lore.kernel.org/r/20240212191046.77013-2-danila@jiaxyga.com"
       ],
       "component": "pin controller",
       "description": "SM8475 pin controller compatible.",
@@ -94,20 +96,6 @@
       "author": "Danila Tikhonov <danila@jiaxyga.com>"
     },
     {
-      "patch": "0008a-scsi-ufs-qcom-manage-only-lane-clocks.patch",
-      "origin": "external",
-      "commits": [
-        "cf7e4df5e479ab58820d57cbb949a6122cbf66ef",
-        "f07317a8d57f382ec505597816271dd72ffa20c7"
-      ],
-      "author": "Nitin Rawat <nitin.rawat@oss.qualcomm.com>",
-      "component": "UFS power",
-      "description": "Manage lane-symbol clocks independently of the UFS core clocks.",
-      "sources": [
-        "https://lore.kernel.org/r/20260909053944.2827968-1-nitin.rawat@oss.qualcomm.com"
-      ]
-    },
-    {
       "patch": "0009-arm64-dts-qcom-sm8450-add-clock-names-to-mdss.patch",
       "origin": "external",
       "commits": [
@@ -122,20 +110,6 @@
       "component": "display clocks",
       "description": "SM8450 display clock names.",
       "author": "Jens Reidel <adrian@travitia.xyz>"
-    },
-    {
-      "patch": "0009a-arm64-dts-qcom-align-the-mdss-clock-names.patch",
-      "origin": "local",
-      "commits": [],
-      "author": "Halhadus <eneshakans45@proton.me>",
-      "component": "display formatting",
-      "description": "Align the existing MDSS clock-names property.",
-      "depends_on": [
-        "0009-arm64-dts-qcom-sm8450-add-clock-names-to-mdss.patch"
-      ],
-      "sources": [
-        "https://github.com/sm8450-mainline/linux/commit/4531c9b51fafeac52b8fd24353e5ec9df4683876"
-      ]
     },
     {
       "patch": "0010-arm64-dts-qcom-sm8450-add-low-svs-l2-rpmhpd-opp-level.patch",
@@ -213,7 +187,8 @@
       ],
       "sources": [
         "https://github.com/denialwm/linux-perpetua",
-        "https://github.com/denialwm/linux-perpetua/commit/276ec6b2e80a2d9a8103716a31b4072ad6255966"
+        "https://github.com/denialwm/linux-perpetua/commit/276ec6b2e80a2d9a8103716a31b4072ad6255966",
+        "https://lore.kernel.org/r/20261103-vpu_iommu_iova_handling-v6-5-e4b6ad864f8f@oss.qualcomm.com"
       ],
       "component": "video codec",
       "description": "Iris buffer mappings in the appropriate context bank.",
@@ -235,7 +210,8 @@
       "component": "camera C-PHY",
       "description": "C-PHY endpoint and receiver support for SM8475 CAMSS.",
       "author": "Doctor Logix <doctor.logix@gmail.com>",
-      "author_signoff": "Not present in the available source; not supplied by the importer."
+      "author_signoff": "Not present in the available source; not supplied by the importer.",
+      "adaptation": "Rebased on Linux 7.4."
     },
     {
       "patch": "0017-asoc-qcom-drive-the-aw88263s-speakers-over-tdm.patch",
@@ -250,7 +226,8 @@
       "component": "speaker audio",
       "description": "AudioReach TDM transport for the AW88263S speaker amplifiers.",
       "author": "Travis Geisinger <travis@geisinger.dev>",
-      "author_signoff": "Not present in the available source; not supplied by the importer."
+      "author_signoff": "Not present in the available source; not supplied by the importer.",
+      "adaptation": "Rebased on Linux 7.4."
     },
     {
       "patch": "0018-dt-bindings-display-panel-add-xiaomi-poco-f5-marble-m16t-panel.patch",
@@ -297,13 +274,17 @@
     },
     {
       "patch": "0021-dt-bindings-net-qcom-ipa-add-sm8450-compatible.patch",
-      "origin": "local",
-      "commits": [
-        "509ba16f40b74450a8d891e844d40b82cfc31883"
-      ],
+      "origin": "external",
+      "commits": [],
       "component": "modem data",
       "description": "SM8450 IPA binding.",
-      "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>"
+      "author": "Esteban Urrutia <esteuwu@proton.me>",
+      "sources": [
+        "https://lore.kernel.org/r/20260909-sm8450-ipa-v2-1-2deb8b4e91a5@proton.me"
+      ],
+      "co_authors": [
+        "Nazar Kompanets <xlie7669@gmail.com>"
+      ]
     },
     {
       "patch": "0022-mfd-qcom-pm8008-make-interrupt-optional-for-camera-ldo-supply.patch",
@@ -475,7 +456,8 @@
       "component": "video codec",
       "patch": "0035-media-iris-add-platform-data-for-sm8450.patch",
       "author": "Nazar Kompanets <xlie7669@gmail.com>",
-      "author_signoff": "Not present in the available source; not supplied by the importer."
+      "author_signoff": "Not present in the available source; not supplied by the importer.",
+      "adaptation": "Rebased on Linux 7.4."
     },
     {
       "patch": "0036-media-iris-support-the-sm8450-hfi-and-buffer-interfaces.patch",
@@ -495,7 +477,8 @@
       ],
       "contributors": [
         "hovapia30 <hovapia30@users.noreply.github.com>"
-      ]
+      ],
+      "adaptation": "Rebased on Linux 7.4."
     },
     {
       "origin": "external",
@@ -731,7 +714,8 @@
       "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>",
       "co_authors": [
         "Halhadus <eneshakans45@proton.me>"
-      ]
+      ],
+      "adaptation": "Rebased on Linux 7.4."
     },
     {
       "patch": "0051-arm64-dts-qcom-add-sm8475-platform-resources.patch",
@@ -746,7 +730,8 @@
       "author": "Tatsuki Tanaka <tatsuki@tanakatatsuki.dev>",
       "co_authors": [
         "Halhadus <eneshakans45@proton.me>"
-      ]
+      ],
+      "adaptation": "Rebased on Linux 7.4."
     },
     {
       "patch": "0052-arm64-dts-qcom-sm8475-describe-camss-resources.patch",
@@ -964,14 +949,6 @@
       "component": "main camera power sequencing",
       "description": "OV64B40 synchronous stream shutdown.",
       "author": "hovapia30 <hovapia30@users.noreply.github.com>"
-    },
-    {
-      "origin": "local",
-      "commits": [],
-      "description": "Return initialization status to the runtime PM callback.",
-      "component": "camera I2C",
-      "patch": "0062-i2c-qcom-cci-return-initialization-status.patch",
-      "author": "Halhadus <eneshakans45@proton.me>"
     },
     {
       "origin": "external",
@@ -1329,7 +1306,8 @@
         "https://github.com/Halhadus/marble-call-audio/tree/8016413cda4f8acf340754ce3d09251fa37e12da/patches/kernel"
       ],
       "description": "audioreach: support voice graph descriptors.",
-      "author": "Halhadus <eneshakans45@proton.me>"
+      "author": "Halhadus <eneshakans45@proton.me>",
+      "adaptation": "Rebased on Linux 7.4."
     },
     {
       "patch": "0074-asoc-qcom-q6apm-preserve-graph-and-mapping-ownership-on-errors.patch",
@@ -1368,7 +1346,8 @@
         "https://github.com/Halhadus/marble-call-audio/tree/8016413cda4f8acf340754ce3d09251fa37e12da/patches/kernel"
       ],
       "description": "q6apm-dai: retain DMA until DSP teardown completes.",
-      "author": "Halhadus <eneshakans45@proton.me>"
+      "author": "Halhadus <eneshakans45@proton.me>",
+      "adaptation": "Rebased on Linux 7.4."
     },
     {
       "patch": "0076a-asoc-qcom-q6dma-reset-the-channel-map.patch",
@@ -1431,7 +1410,8 @@
       "component": "SoundWire codec",
       "description": "Propagate clock-divider programming failures.",
       "sources": [
-        "https://lore.kernel.org/r/20261016143341.417876-3-a.karelin@ideco.ru"
+        "https://lore.kernel.org/r/20261016143341.417876-3-a.karelin@ideco.ru",
+        "https://lore.kernel.org/r/20261118114521.203207-3-a.karelin@ideco.ru"
       ],
       "co_authors": [
         "Claude Opus 5.5 <noreply@anthropic.com>"
@@ -1469,7 +1449,8 @@
         "https://github.com/Halhadus/marble-call-audio/tree/8016413cda4f8acf340754ce3d09251fa37e12da/patches/kernel"
       ],
       "description": "Per-profile volume, playback mute and DAPM-controlled asynchronous amplifier startup.",
-      "author": "Halhadus <eneshakans45@proton.me>"
+      "author": "Halhadus <eneshakans45@proton.me>",
+      "adaptation": "Linux 7.4 already registers Playback Switch. Keep its registration and use Marble’s serialized mute and startup retry callbacks."
     },
     {
       "patch": "0080-asoc-qcom-q6apm-add-hostless-voice-session-control.patch",
@@ -1482,7 +1463,8 @@
         "https://github.com/Halhadus/marble-call-audio/tree/8016413cda4f8acf340754ce3d09251fa37e12da/patches/kernel"
       ],
       "description": "Hostless voice sessions with private modem-class backends, an audio-class policy PCM, nonpersistent requests and read-only call status.",
-      "author": "Halhadus <eneshakans45@proton.me>"
+      "author": "Halhadus <eneshakans45@proton.me>",
+      "adaptation": "Rebased on Linux 7.4."
     },
     {
       "patch": "0081-asoc-qcom-sc8280xp-connect-marble-handset-voice-routes.patch",
@@ -1495,7 +1477,8 @@
         "https://github.com/Halhadus/marble-call-audio/tree/8016413cda4f8acf340754ce3d09251fa37e12da/patches/kernel"
       ],
       "description": "sc8280xp: connect Marble handset voice routes.",
-      "author": "Halhadus <eneshakans45@proton.me>"
+      "author": "Halhadus <eneshakans45@proton.me>",
+      "adaptation": "Rebased on Linux 7.4."
     },
     {
       "patch": "0082-scsi-ufs-qcom-power-down-sm8450-during-system-suspend.patch",
@@ -1512,45 +1495,6 @@
       ],
       "component": "UFS suspend",
       "description": "scsi: ufs: qcom: Power down the controller/device during system suspend for SM8450"
-    },
-    {
-      "patch": "0083-dt-bindings-clock-qcom-gcc-sm8450-add-cx-domain.patch",
-      "origin": "external",
-      "commits": [
-        "4de0860a340888fd2582681facbceda71b375617"
-      ],
-      "author": "Abel Vesa <abel.vesa@oss.qualcomm.com>",
-      "sources": [
-        "https://github.com/torvalds/linux/commit/4de0860a340888fd2582681facbceda71b375617"
-      ],
-      "component": "GCC power-domain binding",
-      "description": "dt-bindings: clock: qcom: gcc-sm8450: Add CX power domain"
-    },
-    {
-      "patch": "0084-clk-qcom-gcc-sm8450-enable-runtime-pm.patch",
-      "origin": "external",
-      "commits": [
-        "6742c3ce04e5d52f718e4b562d0a1d817e1d76db"
-      ],
-      "author": "Abel Vesa <abel.vesa@oss.qualcomm.com>",
-      "sources": [
-        "https://github.com/torvalds/linux/commit/6742c3ce04e5d52f718e4b562d0a1d817e1d76db"
-      ],
-      "component": "GCC runtime PM",
-      "description": "clk: qcom: gcc-sm8450: Tie the CX power domain to controller"
-    },
-    {
-      "patch": "0085-arm64-dts-qcom-sm8450-connect-gcc-to-cx.patch",
-      "origin": "external",
-      "commits": [
-        "f1586048fb1dabb91c82fbe11557e505587973d3"
-      ],
-      "author": "Abel Vesa <abel.vesa@oss.qualcomm.com>",
-      "sources": [
-        "https://github.com/torvalds/linux/commit/f1586048fb1dabb91c82fbe11557e505587973d3"
-      ],
-      "component": "GCC CX dependency",
-      "description": "arm64: dts: qcom: sm8450: Add GCC CX power domain"
     },
     {
       "patch": "0086-dt-bindings-ufs-qcom-add-sm8475-controller.patch",
@@ -1598,15 +1542,6 @@
       "patch": "0087a-clk-qcom-sm8450-enable-ufs-clock-parents.patch",
       "adaptation": "Apply the relevant board changes to sm7475-xiaomi-marble.dts.",
       "author_signoff": "Not present in the available source; not supplied by the importer."
-    },
-    {
-      "origin": "local",
-      "commits": [],
-      "author": "Halhadus <eneshakans45@proton.me>",
-      "component": "UFS integration",
-      "description": "Name the link startup core-clock rate.",
-      "sources": [],
-      "patch": "0087b-scsi-ufs-qcom-name-the-startup-clock-rate.patch"
     },
     {
       "patch": "0088-arm64-dts-qcom-sm8475-add-ufs-operating-points.patch",
@@ -1825,6 +1760,107 @@
       "description": "NXP NCI board integration using the stock I2C, GPIO and PVDD wiring.",
       "sources": [
         "https://github.com/MiCode/kernel_devicetree/blob/marble-s-oss/qcom/xiaomi-sm8475-common.dtsi"
+      ]
+    },
+    {
+      "patch": "0103-media-adapt-marble-drivers-to-linux-7.4.patch",
+      "origin": "local",
+      "commits": [],
+      "author": "Halhadus <eneshakans45@proton.me>",
+      "component": "media",
+      "description": "Adapt V4L2 pad callbacks, CAMSS PHY link frequency and Iris firmware selection to Linux 7.4.",
+      "sources": []
+    },
+    {
+      "patch": "0104-camss-select-mipi-dphy.patch",
+      "origin": "external",
+      "commits": [
+        "c614a7212334938213287daf0524c2c5c197c1b3"
+      ],
+      "author": "Shuai Liu <847807867@qq.com>",
+      "component": "CAMSS",
+      "description": "Select the helper used by the external CSI PHY path.",
+      "sources": [
+        "https://github.com/torvalds/linux/commit/c614a7212334938213287daf0524c2c5c197c1b3"
+      ]
+    },
+    {
+      "patch": "0105-camss-clamp-csiphy-timer-rate.patch",
+      "origin": "external",
+      "commits": [
+        "e2cad36a266339d84f2b0bb8467836cdb42f9d34"
+      ],
+      "author": "David Heidelberg <david@ixit.cz>",
+      "component": "CAMSS",
+      "description": "Use the highest supported timer rate for fast sensor links.",
+      "sources": [
+        "https://github.com/torvalds/linux/commit/e2cad36a266339d84f2b0bb8467836cdb42f9d34"
+      ]
+    },
+    {
+      "patch": "0106-camss-clear-flushed-vfe-buffers.patch",
+      "origin": "external",
+      "commits": [
+        "ff11faad8a9e7cc2edeb933024114a28baa05c0d"
+      ],
+      "author": "Loic Poulain <loic.poulain@oss.qualcomm.com>",
+      "component": "CAMSS",
+      "description": "Clear active VFE pointers after returning their buffers.",
+      "sources": [
+        "https://github.com/torvalds/linux/commit/ff11faad8a9e7cc2edeb933024114a28baa05c0d",
+        "https://patch.msgid.link/20261030-camss-fix-v2-1-51fe96b348cf@oss.qualcomm.com"
+      ]
+    },
+    {
+      "patch": "0107-camss-release-csid-parent-on-power-failure.patch",
+      "origin": "external",
+      "commits": [
+        "e7c03fedf123a1c36d3bf031cfdac5f5442f9d85"
+      ],
+      "author": "Robert Ijtsma <robertijtsma@gmail.com>",
+      "component": "CAMSS",
+      "description": "Release the parent VFE reference if CSID power-on fails.",
+      "sources": [
+        "https://github.com/torvalds/linux/commit/e7c03fedf123a1c36d3bf031cfdac5f5442f9d85"
+      ]
+    },
+    {
+      "patch": "0108-camss-fix-csid-rdi-enable-bit.patch",
+      "origin": "external",
+      "commits": [
+        "c5cc8968a1126de6e9d944b8a4d2d336d14002b9"
+      ],
+      "author": "Robert Ijtsma <robertijtsma@gmail.com>",
+      "component": "CAMSS",
+      "description": "Explicitly clear the RDI enable bit when stopping a stream.",
+      "sources": [
+        "https://github.com/torvalds/linux/commit/c5cc8968a1126de6e9d944b8a4d2d336d14002b9"
+      ]
+    },
+    {
+      "patch": "0109-camss-skip-disabled-phy-devices.patch",
+      "origin": "external",
+      "commits": [
+        "b15e616438e9d6379f5543f467850c47ea772817"
+      ],
+      "author": "Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>",
+      "component": "CAMSS",
+      "description": "Skip disabled PHY device nodes when walking the DT graph.",
+      "sources": [
+        "https://github.com/torvalds/linux/commit/b15e616438e9d6379f5543f467850c47ea772817"
+      ]
+    },
+    {
+      "patch": "0110-camss-destroy-vfe-locks-after-unregister.patch",
+      "origin": "external",
+      "commits": [
+        "219cdb69090cee4ec6f9eacd315925b17f04e8b0"
+      ],
+      "author": "Robert Ijtsma <robertijtsma@gmail.com>",
+      "component": "CAMSS",
+      "description": "Unregister entities before destroying VFE locks.",
+      "sources": [
+        "https://github.com/torvalds/linux/commit/219cdb69090cee4ec6f9eacd315925b17f04e8b0"
       ]
     }
   ],
